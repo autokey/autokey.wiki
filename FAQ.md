@@ -21,7 +21,7 @@
 Yes. To toggle AutoKey from suspend/resume, use the hotkey that you have specified in ```Settings -> Advanced Settings -> Special Hotkeys->Use a hotkey to toggle expansions```. Alternatively this can be controlled from the AutoKey system tray pop-up menu.
 
 ### Can I use AutoKey on Wayland?
-Yes.  An updated version of AutoKey that works with the Wayland desktop manager is being tested.  If you would like to participate in this testing you can install this version of AutoKey by following the instructions in this [file](https://github.com/dlk3/autokey/blob/wayland/wayland_install.md).
+Not yet, but an (as yet, unsupported) updated version of AutoKey that works with the Wayland display manager is being tested.  If you would like to participate in this testing you can install this version of AutoKey by following the instructions in this [file](https://github.com/dlk3/autokey/blob/wayland/wayland_install.md). These changes will be merged into our develop branch as soon as possible.
 
 ### Can I use Caps Lock in Autokey?
 1.  Disable caps lock:
