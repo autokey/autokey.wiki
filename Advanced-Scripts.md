@@ -1117,7 +1117,9 @@ webbrowser.open_new_tab(search_url)
 ```
 ## QT-safe version of Search your phrases and scripts
 **Contributor**: Kreezxil
+
 **Author**: Caspx
+
 **Description**: Quickly find phrases and scripts in your massive tree of stuff
 
 ```python
