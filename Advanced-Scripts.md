@@ -24,6 +24,7 @@
 * [SSH Manager](#ssh-manager)
 * [Url Wrangler](#url-wrangler)
 * [Googling query from anywhere](#googlinq-query-from-anywhere)
+* [QT-safe version of Search your phrases and scripts](#qt-safe-version-of-Search-your-phrases-and-scripts)
 * [Search your phrases and scripts](#search-your-phrases-and-scripts)
 * [Dynamically assign hotkey actions](#dynamically-assign-hotkey-actions)
 * [Push to talk](#push-to-talk)
@@ -1113,6 +1114,77 @@ if (not singleWord):
     search_url=base+phrase
 
 webbrowser.open_new_tab(search_url)
+```
+## QT-safe version of Search your phrases and scripts
+**Contributor**: Kreezxil
+**Author**: Caspx
+**Description**: Quickly find phrases and scripts in your massive tree of stuff
+
+```python
+import os
+from os import walk
+from os.path import join
+from autokey.common import USING_QT
+
+# Location to Autokey data dir - You can set it manually
+USER = os.getenv("USER")
+AUTOKEY_DATA_DIR = f"/home/{USER}/.config/autokey/data"
+
+# List all phrases and scripts located in the data dir
+DATA_FILES = []
+for dirpath, dirnames, filenames in walk(AUTOKEY_DATA_DIR):
+    files = [join(dirpath, f) for f in filenames if f.endswith((".txt", ".py"))]
+    DATA_FILES.extend(files)
+
+while True:
+    ret_code, query = dialog.input_dialog(
+        title="Search",
+        message="Enter a query"
+    )
+    if ret_code != 0:  # Dialog was canceled
+        exit(1)
+
+    # Currently check query against file path and name only
+    candidates = {}
+    query = query.lower()
+    for f in DATA_FILES:
+        if query in f.lower():
+            path = f
+            name = os.path.basename(f).split(".")[0]
+            # Known issue - may run over a phrase with the same name
+            candidates[name] = path
+
+    # Show a dialog list with what we have found
+    choices = list(candidates.keys())  # Convert keys to a list
+    if USING_QT:
+        ret_code, choice = dialog.list_menu(
+            options=choices,
+            title="Search",
+            message="Results",
+            default=None
+        )
+    else:
+        ret_code, choice = dialog.list_menu(
+            options=choices,
+            title="Search",
+            message="Results",
+            height="500",
+            width="400",
+            default=None
+        )
+
+    # Printing the selected phrase
+    if ret_code == 0 and choice:  # Valid choice made
+        path = candidates[choice]
+        try:
+            with open(path) as f:
+                phrase = f.read()
+            keyboard.send_keys(phrase)
+        except Exception:
+            pass
+        exit(0)
+    else:
+        continue
 ```
 
 ## Search your phrases and scripts
