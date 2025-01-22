@@ -83,41 +83,45 @@ Errors with QT plugins may be solved by updating the QT plugin path. `export QT_
 
 This section is incomplete. Gentoo users are encouraged to update it.
 
-2024-01-05: Update for GTK, autokey 0.96
-(Can't say much about dependencies for QT, but the last 5 will be needed too probably.)
+2024-01-05: Update for GTK, AutoKey 0.96
+(Can't say much about dependencies for QT, but the last 5 will be needed, too, probably.)
 
-Going for a venv installation as it seems:
-* easier to maintian longterm
-* you can't screw up your python profile for this user also which might be important if the python version in gentoo changes
-* avoid bugs in new python versions like https://github.com/autokey/autokey/issues/916
-* It's much easier to create a new venv if needed ;).
+Going for a **venv** installation as it seems:
+* easier to maintain long-term
+* you can't screw up your Python profile for this user, also, which might be important if the Python version in Gentoo changes
+* avoid bugs in new Python versions (like https://github.com/autokey/autokey/issues/916)
+* much easier to create a new **venv** if needed ;)
 
-1) Dependencies. Create a set in /etc/portage/sets/autokey-gtk.set:
-* dev-cpp/gtksourceviewmm (for x11-libs/gtksourceview < 4)
-* dev-libs/dbus-glib
-* dev-libs/gobject-introspection
-* dev-libs/libappindicator
-* gnome-extra/zenity
-* dev-python/dbus-python
-* dev-python/pip
-* media-gfx/imagemagick
-* x11-misc/xautomation
-* x11-misc/wmctrl
-* dev-python/virtualenv
+1) Dependencies. Create a set in `/etc/portage/sets/autokey-gtk.set`:
+   ```
+   dev-cpp/gtksourceviewmm # for x11-libs/gtksourceview < 4
+   dev-libs/dbus-glib
+   dev-libs/gobject-introspection
+   dev-libs/libappindicator
+   gnome-extra/zenity
+   dev-python/dbus-python
+   dev-python/pip
+   media-gfx/imagemagick
+   x11-misc/xautomation
+   x11-misc/wmctrl
+   dev-python/virtualenv
+   ```
+   `pyinotify` and `python-xlib` should be installed by AutoKey automatically in **venv**. 
 
-pyinotify and python-xlib should be installed by autokey automatically in venv. 
-
-2) Install/update the above set: emerge --ask @autokey-gtk.set
-
+2) Install/update the above set:
+   ```
+   emerge --ask @autokey-gtk.set
+   ```
 3) Run as user:
-* path_venv="/this/is/the/path/to/your/venv" (p. e. ~/autokey)`
-* python -m venv "${path_venv}"
-* virtualenv "${path_venv}" --system-site-packages
-* . "${path_venv}/bin/activate"
-* pip install autokey
-* cd "${path_venv}/bin"
-* ./autokey-gtk
-
+   ```
+   path_venv="/this/is/the/path/to/your/venv" (p. e. ~/autokey)
+   python -m venv "${path_venv}"
+   virtualenv "${path_venv}" --system-site-packages
+   . "${path_venv}/bin/activate"
+   pip install autokey
+   cd "${path_venv}/bin"
+   ./autokey-gtk
+   ```
 
 # `pip` Installation
 
