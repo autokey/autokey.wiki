@@ -114,7 +114,7 @@ Going for a **venv** installation as it seems:
    ```
 3) Run as user:
    ```
-   path_venv="/this/is/the/path/to/your/venv" (p. e. ~/autokey)
+   path_venv="/this/is/the/path/to/your/venv" # for example, ~/autokey
    python -m venv "${path_venv}"
    virtualenv "${path_venv}" --system-site-packages
    . "${path_venv}/bin/activate"
