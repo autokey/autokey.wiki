@@ -23,6 +23,7 @@
 * [SSH Manager](https://github.com/autokey/autokey/wiki/Advanced-Scripts#ssh-manager)
 * [Url Wrangler](https://github.com/autokey/autokey/wiki/Advanced-Scripts#url-wrangler)
 * [Googling query from anywhere](https://github.com/autokey/autokey/wiki/Advanced-Scripts#googlinq-query-from-anywhere)
+* [QT-safe version of Search your phrases and scripts](https://github.com/autokey/autokey/wiki/Advanced-Scripts#qt-safe-version-of-Search-your-phrases-and-scripts)
 * [Search your phrases and scripts](https://github.com/autokey/autokey/wiki/Advanced-Scripts#search-your-phrases-and-scripts)
 * [Dynamically assign hotkey actions](https://github.com/autokey/autokey/wiki/Advanced-Scripts#dynamically-assign-hotkey-actions)
 * [Push to talk](https://github.com/autokey/autokey/wiki/Advanced-Scripts#push-to-talk)
