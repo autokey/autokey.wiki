@@ -84,6 +84,7 @@
 * [Get and print the clipboard contents](https://github.com/autokey/autokey/wiki/Contributed-Scripts-3#get-and-print-the-clipboard-contents)
 * [Dice Roller for Play by Post RPG](https://github.com/autokey/autokey/wiki/Contributed-Scripts-3#dice-roller-for-play-by-post-rpg)
 * [Revolution Idle on Steam Basic Buyers](https://github.com/autokey/autokey/wiki/Contributed-Scripts-3#revolution-idle-on-steam-basic-buyers)
+* [Cycle Through Firefox Tabs](https://github.com/autokey/autokey/wiki/Contributed-Scripts-3#cycle-through-firefox-tabs)
 
 ## Mouse Control
   * [Before you begin](https://github.com/autokey/autokey/wiki/Mouse-Control#before-you-begin)
