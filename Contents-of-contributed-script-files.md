@@ -85,6 +85,7 @@
 * [Dice Roller for Play by Post RPG](https://github.com/autokey/autokey/wiki/Contributed-Scripts-3#dice-roller-for-play-by-post-rpg)
 * [Revolution Idle on Steam Basic Buyers](https://github.com/autokey/autokey/wiki/Contributed-Scripts-3#revolution-idle-on-steam-basic-buyers)
 * [Cycle Through Firefox Tabs](https://github.com/autokey/autokey/wiki/Contributed-Scripts-3#cycle-through-firefox-tabs)
+* [Perform Custom Action on Custom Window](https://github.com/autokey/autokey/wiki/Contributed-Scripts-3#perform-custom-action-on-custom-window)
 
 ## Mouse Control
   * [Before you begin](https://github.com/autokey/autokey/wiki/Mouse-Control#before-you-begin)
