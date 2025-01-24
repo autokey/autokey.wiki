@@ -8,6 +8,7 @@
 * [Get and print the clipboard contents](#get-and-print-the-clipboard-contents)
 * [Dice Roller for Play by Post RPG](#dice-roller-for-play-by-post-rpg)
 * [Revolution Idle on Steam Basic Buyers](#revolution-idle-on-steam-basic-buyers)
+* [Cycle Through Firefox Tabs](#cycle-through-firefox-tabs)
 
 ## GUI Dialog That Uses Typed Or Typed-And-Clicked Input
 - **Author**: Elliria
@@ -443,3 +444,34 @@ def send_keys():
 send_keys()
 root.mainloop()
 ```
+
+## Cycle Through Firefox Tabs
+- **Author**: Elliria
+- **Purpose**: Examples of cycling to the previous or next Firefox tab and also of cycling through all of the tabs forewards or backwards the specified number of times with a custom delay on each tab.
+
+* **Cycle to the next Firefox tab:**
+  * Forewards:
+    ```python
+    # Cycle forewards to the next Firefox tab:
+    keyboard.send_keys("<ctrl>+<tab>")
+    ```
+  * Backwards:
+    ```python
+    # Cycle backwards to the previous Firefox tab:
+    keyboard.send_keys("<ctrl>+<shift>+<tab>")
+    ```
+* **Cycle through the Firefox tabs the specified number of times, pausing the specified amount of time on each tab:**
+  * Forewards:
+    ```python
+    # Cycle forewards through four of the Firefox tabs, pausing for half a second on each one:
+    for x in range(4):
+    	keyboard.send_keys("<ctrl>+<tab>")
+    	time.sleep(0.5)
+    ```
+  * Backwards:
+    ```python
+    # Cycle backwards through four of the Firefox tabs, pausing for half a second on each one:
+    for x in range(4):
+    	keyboard.send_keys("<ctrl>+<shift>+<tab>")
+    	time.sleep(0.5)
+    ```
