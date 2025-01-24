@@ -479,7 +479,7 @@ root.mainloop()
 
 ## Perform Custom Action on Custom Window
 - **Author**: Elliria
-- **Purpose**: Perform a custom action based on the active window's class, title, or both. The examples checks for the presence of the Firefox, Chromium, or Geany and display a custom dialog depending on whether one of those programs created the active window, and which of them it was, or whether it was created by some other program. You can custimize the scripts to look for other programs and to perform other actions based on what they find.
+- **Purpose**: Perform a custom action based on the active window's class, title, or both. The examples check for the presence of Firefox, Chromium, or Geany and display a custom dialog depending on whether one of those programs created the active window (and which of them, if any, it was) or whether it was created by some other program. You can customize the scripts to look for other programs and to perform other actions based on what they find.
 
 * **Perform a custom action based on window class:**  
   This script uses the class of the active window to display a custom dialog:
