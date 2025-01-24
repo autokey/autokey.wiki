@@ -22,8 +22,6 @@
     * [GitHub Cheat Sheet](https://github.com/autokey/autokey/wiki/GitHub-Cheat-Sheet)
     * [Packaging](https://github.com/autokey/autokey/wiki/Packaging)
     * [Running Tests](https://github.com/autokey/autokey/wiki/Running-Tests)
-  * Examples
-    * [Example Scripts](https://github.com/autokey/autokey/wiki/Example-Scripts)
   * [Features](https://github.com/autokey/autokey/wiki/Features)
     * [Advanced Topics](https://github.com/autokey/autokey/wiki/Advanced-Topics)
     * [API](https://github.com/autokey/autokey/wiki/API-Examples)
@@ -35,6 +33,7 @@
     * [Persistent Values](https://github.com/autokey/autokey/wiki/Persistent-Values)
     * [Phrases](https://github.com/autokey/autokey/wiki/Phrases)
     * [Scripting](https://github.com/autokey/autokey/wiki/Scripting)
+      * [Example Scripts](https://github.com/autokey/autokey/wiki/Example-Scripts)
     * [Special Keys](https://github.com/autokey/autokey/wiki/Special-Keys)
     * [Unicode Characters](https://github.com/autokey/autokey/wiki/Unicode-Characters)
     * [X Clipboards](https://github.com/autokey/autokey/wiki/More-than-you-ever-wanted-to-know-about-X-clipboards)
