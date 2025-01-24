@@ -3,9 +3,10 @@
 * [GUI Dialog That Uses Typed Or Typed-And-Clicked Input](#gui-dialog-that-uses-typed-or-typed-and-clicked-input)
 * [GUI Date Dialog](#gui-date-dialog)
 * [GUI Date Dialog With Format Control](#gui-date-dialog-with-format-control)
-* [Archive URLs using the Wayback Machine (works only with Qt)](#archive-links-with-the-wayback-machine-works-only-with-qt)
+* [Archive Links using the Wayback Machine (works only with Qt)](#archive-links-with-the-wayback-machine-works-only-with-qt)
 * [Increment Version Numbers](#increment-version-numbers)
 * [Get and print the clipboard contents](#get-and-print-the-clipboard-contents)
+* [Dice Roller for Play by Post RPG](#dice-roller-for-play-by-post-rpg)
 * [Revolution Idle on Steam Basic Buyers](#revolution-idle-on-steam-basic-buyers)
 
 ## GUI Dialog That Uses Typed Or Typed-And-Clicked Input
