@@ -79,8 +79,11 @@
 * [GUI Dialog That Uses Typed Or Typed-And-Clicked Input](https://github.com/autokey/autokey/wiki/Contributed-Scripts-3#gui-dialog-that-uses-typed-or-typed-and-clicked-input)
 * [GUI Date Dialog](https://github.com/autokey/autokey/wiki/Contributed-Scripts-3#gui-date-dialog)
 * [GUI Date Dialog With Format Control](https://github.com/autokey/autokey/wiki/Contributed-Scripts-3#gui-date-dialog-with-format-control)
-* [Archive URLs using the Wayback Machine (works only with Qt)](https://github.com/autokey/autokey/wiki/Contributed-Scripts-3#archive-links-with-the-wayback-machine-works-only-with-qt)
+* [Archive Links using the Wayback Machine (works only with Qt)](https://github.com/autokey/autokey/wiki/Contributed-Scripts-3#archive-links-with-the-wayback-machine-works-only-with-qt)
+* [Increment Version Numbers](https://github.com/autokey/autokey/wiki/Contributed-Scripts-3#increment-version-numbers)
 * [Get and print the clipboard contents](https://github.com/autokey/autokey/wiki/Contributed-Scripts-3#get-and-print-the-clipboard-contents)
+* [Dice Roller for Play by Post RPG](https://github.com/autokey/autokey/wiki/Contributed-Scripts-3#dice-roller-for-play-by-post-rpg)
+* [Revolution Idle on Steam Basic Buyers](https://github.com/autokey/autokey/wiki/Contributed-Scripts-3#revolution-idle-on-steam-basic-buyers)
 
 ## Mouse Control
   * [Before you begin](https://github.com/autokey/autokey/wiki/Mouse-Control#before-you-begin)
