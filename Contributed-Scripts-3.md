@@ -9,6 +9,7 @@
 * [Dice Roller for Play by Post RPG](#dice-roller-for-play-by-post-rpg)
 * [Revolution Idle on Steam Basic Buyers](#revolution-idle-on-steam-basic-buyers)
 * [Cycle Through Firefox Tabs](#cycle-through-firefox-tabs)
+* [Perform Custom Action on Custom Window](#perform-custom-action-on-custom-window)
 
 ## GUI Dialog That Uses Typed Or Typed-And-Clicked Input
 - **Author**: Elliria
@@ -475,3 +476,62 @@ root.mainloop()
     	keyboard.send_keys("<ctrl>+<shift>+<tab>")
     	time.sleep(0.5)
     ```
+
+## Perform Custom Action on Custom Window
+- **Author**: Elliria
+- **Purpose**: Perform a custom action based on the active window's class, title, or both. The examples checks for the presence of the Firefox, Chromium, or Geany and display a custom dialog depending on whether one of those programs created the active window, and which of them it was, or whether it was created by some other program. You can custimize the scripts to look for other programs and to perform other actions based on what they find.
+
+* **Perform a custom action based on window class:**  
+  This script uses the class of the active window to display a custom dialog:
+  ```python
+  # Get the class of the active window:
+  win_class = window.get_active_class()
+
+  # Specify a custom dialog for each window type:
+  if "firefox" in win_class:
+      dialog.info_dialog(title="Example", message="You are using Firefox.")
+  elif "chromium" in win_class:
+      dialog.info_dialog(title="Example", message="You are using Chromium.")
+  elif "geany" in win_class:
+      dialog.info_dialog(title="Example", message="You are using Geany.")
+  else:
+      dialog.info_dialog(title="Example", message="You are using something else.")
+  ```
+* **Perform custom action based on window title:**  
+  This script uses the title of the active window to display a custom dialog:
+  ```python
+  # Get the title of the active window:
+  win_title = window.get_active_title()
+
+  # Specify a custom dialog for each window type:
+  if "Firefox" in win_title:
+      dialog.info_dialog(title="Example", message="You are using Firefox.")
+  elif "Chromium" in win_title:
+      dialog.info_dialog(title="Example", message="You are using Chromium.")
+  elif "Geany" in win_title:
+      dialog.info_dialog(title="Example", message="You are using Geany.")
+  else:
+      dialog.info_dialog(title="Example", message="You are using something else.")
+  ```
+* **Perform custom action based on window class or title:**  
+  This script uses either the class or title of the active window to display a custom dialog:
+  ```python
+  # Get the class of the active window:
+  win_class = window.get_active_class()
+  
+  # Get the title of the active window:
+  win_title = window.get_active_title()
+
+  # Specify custom message text for each window type:
+  if "Firefox" in win_title or "firefox" in win_class:
+      dialog.info_dialog(title="Example", message="You are using Firefox.")
+  elif "Chromium" in win_title or "chromium" in win_class:
+      dialog.info_dialog(title="Example", message="You are using Chromium.")
+  elif "Geany" in win_title or "geany" in win_class:
+      dialog.info_dialog(title="Example", message="You are using Geany.")
+  else:
+      dialog.info_dialog(title="Example", message="You are using something else.")
+
+  # Display the message text for the active window in a dialog:
+  dialog.info_dialog(title="Example", message=text)
+  ```
