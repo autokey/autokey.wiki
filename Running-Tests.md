@@ -43,8 +43,6 @@ You can try out a pull-request by fetching the pull-request into a cloned copy o
 4. Issue each of these commands, one after another, replacing each instance of **1004** below with the number of the pull-request that you'd like to test, and pressing the **Enter** or **y** key any time you're prompted with a **Y/n** question to accept all of the installations:
    ```bash
    sudo apt-get update
-   sudo apt-get install autokey-gtk
-   sudo apt-get install autokey-qt
    sudo apt-get install git
    sudo apt-get install python3-pip
    sudo apt-get install python3-venv
