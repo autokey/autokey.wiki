@@ -35,8 +35,10 @@ You can try out the code by cloning it and testing it locally on your machine wi
 5. If you're finished with all of your testing and would like to get rid of the clone, delete the clone's directory. Otherwise, you can keep it and use these steps again for further testing another time.
 
 ## Trying out a pull-request
-You can try out a clone of AutoKey with a specific pull-request fetched into it. The instructions below assume that you've created an Ubuntu live CD virtual machine of Ubuntu to do the testing in. Open a terminal window and issue each of these commands, one after another, pressing the **Enter** or the **y** key any time you're prompted with a **Y/n** question to accept all of the installations:
+You can try out a clone of AutoKey with a specific pull-request fetched into it. The instructions below assume that you've created an Ubuntu live CD virtual machine of Ubuntu to do the testing in.
 
+1. Open a terminal window.
+2. Issue each of these commands, one after another, replacing each instance of **1004** below with the number of the pull-request that you'd like to test, and pressing the **Enter** or **y** key any time you're prompted with a **Y/n** question to accept all of the installations:
 ```bash
 sudo apt-get update
 sudo apt-get install autokey-gtk
