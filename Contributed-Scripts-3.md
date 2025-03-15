@@ -451,9 +451,9 @@ root.mainloop()
 - **Purpose**: Examples of cycling to the previous or next Firefox tab and also of cycling through all of the tabs forewards or backwards the specified number of times with a custom delay on each tab.
 
 * **Cycle to the next Firefox tab:**
-  * Forewards:
+  * Forwards:
     ```python
-    # Cycle forewards to the next Firefox tab:
+    # Cycle forwards to the next Firefox tab:
     keyboard.send_keys("<ctrl>+<tab>")
     ```
   * Backwards:
@@ -462,9 +462,9 @@ root.mainloop()
     keyboard.send_keys("<ctrl>+<shift>+<tab>")
     ```
 * **Cycle through the Firefox tabs the specified number of times, pausing the specified amount of time on each tab:**
-  * Forewards:
+  * Forwards:
     ```python
-    # Cycle forewards through four of the Firefox tabs, pausing for half a second on each one:
+    # Cycle forwards through four of the Firefox tabs, pausing for half a second on each one:
     for x in range(4):
     	keyboard.send_keys("<ctrl>+<tab>")
     	time.sleep(0.5)
