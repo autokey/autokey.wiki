@@ -28,6 +28,8 @@
 * [Search your phrases and scripts](#search-your-phrases-and-scripts)
 * [Dynamically assign hotkey actions](#dynamically-assign-hotkey-actions)
 * [Push to talk](#push-to-talk)
+* [Run a Bash command from an AutoKey script](#run-a-bash-command-from-an-autokey-script)
+* [Run a Bash script from an AutoKey script](#run-a-bash-script-from-an-autokey-script)
 * [Run an AutoKey phrase from an AutoKey script](#run-an-autokey-phrase-from-an-autokey-script)
 * [Run an AutoKey script from another AutoKey script](#run-an-autokey-script-from-another-autokey-script)
 * [Recipe Builder for Minecraft and Extended Crafting if using The Kabbalah Block Mod](#recipe-builder-for-minecraft-and-extended-crafting-if-using-the-kabbalah-block-mod)
@@ -1347,6 +1349,54 @@ except FileNotFoundError:
 ```
 
 
+## Run a Bash command from an AutoKey script
+The AutoKey [system.exec_command()](https://autokey.github.io/api/system.html#autokey.scripting.System.exec_command)  API call makes it possible to run Bash commands from within an AutoKey script. Output is available by default, but is optional. You can also require it or suppress it. Examples of all three are shown. You can replace the `date` or `sleep 5` commands in the examples with any Bash command.
+
+* **Run a Bash command with output optional:**
+  ```Python
+  # Store the Bash command's output in the output variable:
+  output = system.exec_command("date")
+  # Optional example use that displays the contents of the variable in a dialog:
+  dialog.info_dialog(message=output)
+  ```
+* **Run a Bash command with output required:**
+  ```Python
+  # Store the Bash command's output in the output variable:
+  output = system.exec_command("date", getOutput=True)
+  # Example use that displays the contents of the variable in a dialog:
+  dialog.info_dialog(message=output)
+  ```
+* **Run a Bash command with no output:**
+  ```Python
+  # Run the Bash command in the background:
+  system.exec_command("sleep 5", getOutput=False)
+  ```
+
+
+## Run a Bash script from an AutoKey script
+The AutoKey [system.exec_command()](https://autokey.github.io/api/system.html#autokey.scripting.System.exec_command)  API call makes it possible to run Bash scripts from within an AutoKey script. Output is available by default, but is optional. You can also require it or suppress it. Examples of all three are shown. When running a script, you **must** use the full path to the script because variables are **not** expanded. You can replace the `/home/john/Desktop/foo.sh` path in the examples with the full path to your Bash script.
+
+* **Run a Bash script with output optional:**
+  ```Python
+  # Store the Bash script's output in the output variable:
+  output = system.exec_command("bash /home/john/Desktop/foo.sh")
+  # Optional example use that displays the contents of the variable in a dialog:
+  dialog.info_dialog(message=output)
+  ```
+* **Run a Bash script with output required:**
+  ```Python
+  # Store the Bash command's output in the output variable:
+  output = system.exec_command("bash /home/john/Desktop/foo.sh", getOutput=True)
+  # Example use that displays the contents of the variable in a dialog:
+  dialog.info_dialog(message=output)
+  ```
+* **Run a Bash script with no output:**
+  ```Python
+  # Run the Bash script in the background:
+  system.exec_command("bash /home/john/Desktop/foo.sh", getOutput=False)
+    ```
+
+
 ## Run an AutoKey phrase from an AutoKey script
 
 **Author**: Elliria
@@ -1617,4 +1667,3 @@ dbus-send  --type=method_call --print-reply --dest=org.autokey.Service /AppServi
 ```shell
 dbus-send  --type=method_call --print-reply --dest=org.autokey.Service /AppService org.autokey.Service.run_script string:resume_autokey
 ```
-
