@@ -12,7 +12,7 @@ There's a bit of a trick to using Unicode characters in AutoKey scripts and phra
 - When deciding whether to use a space or a plus sign at the end of each Unicode string, note that either one will be dropped automatically as part of the conversion to Unicode, but since the plus sign is visible to the human eye, it can be more obvious when debugging your scripts.
 - You can insert as many Unicode characters as you like into a string that contains just Unicode characters. In that case, you have two choices: You can put a space or plus sign after each of the characters or just put one space or plus sign at the end of all of the characters.
 - If you create a string that's a mixture of single characters and Unicode characters, each Unicode character must end with a space or plus sign.
-- In any of the example scripts below, wherever you see **u** being used to reference a Unicode character, you can use **uU** instead. It does the same thing, but is alternate syntax that may be preferable.
+- In any of the example scripts below, wherever you see **u** being used to reference a Unicode character, you can use **uU** instead. It does the same thing, but it is an alternate syntax that may be preferable. You can also just use **U**, or, in fact, any sequence of **u** and **U**, such as `<ctrl>+<shift>+uUUuuUUu+0108 `.
 
 ### To print a single Unicode character:
 
@@ -49,6 +49,20 @@ Or add a plus sign after **each** Unicode character:
 Result:
 
 Ĉ❂♣❀
+
+Note that if you want to end the string with a unicode character and then one space, you will have to add _two_ spaces in the end, _even if you end the unicode sequence with a +_.
+
+So:
+
+`keyboard.send_keys("<ctrl>+<shift>+u+2740+  ")`
+
+or
+
+`keyboard.send_keys("<ctrl>+<shift>+u+2740  ")`
+
+will both give this, with one space after the nice flower:
+
+`❀ `
 
 ### To print a mixture of single characters and Unicode characters:
 
