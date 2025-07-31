@@ -60,58 +60,58 @@
 # Message to display to prompt the user for input:
 prompt="Please type one of these commands:\n\t* chro\n\t* fire\n\t* goo\n\t* viv\n\t* apple\n\t* banana\n\t* coconut"
 
-# Ask for input, offer a default example, and check the exit code of the command:
-retCode, userInput = dialog.input_dialog(title="Input required", message=prompt, default="example")
+# Ask for input, offer a default example, and check the exit status of and response to the command:
+status, response = dialog.input_dialog(title="Input required", message=prompt, default="example")
 
-# If the command was successful (the exit code was zero), take the user's desired action:
-if retCode == 0:
+# If the command was successful (the exit status was zero), take the user's desired action:
+if status == 0:
 
     # If chro was typed, open Chromium:
-    if userInput == "chro":
+    if response == "chro":
         program="chromium-browser"
         subprocess.Popen([program])
 
     # If fire was typed, open Firefox:
-    elif userInput == "fire":
+    elif response == "fire":
         program="firefox"
         subprocess.Popen([program])
 
     # If goo was typed, open Google Chrome:
-    elif userInput == "goo":
+    elif response == "goo":
         program="google-chrome"
         subprocess.Popen([program])
 
     # If viv was typed, open Vivaldi:
-    elif userInput == "viv":
+    elif response == "viv":
         program="vivaldi"
         subprocess.Popen([program])
 
     # If apple was typed, display a dialog:
-    elif userInput == "apple":
+    elif response == "apple":
         text="You chose apple."
         dialog.info_dialog(title='Info', message=text)
 
     # If banana was typed, display a dialog:
-    elif userInput == "banana":
+    elif response == "banana":
         text="You chose banana."
         dialog.info_dialog(title='Info', message=text)
 
     # If apple was typed, display a dialog:
-    elif userInput == "coconut":
+    elif response == "coconut":
         text="You chose coconut."
         dialog.info_dialog(title='Info', message=text)
 
     # If anything else was typed or the default example string was accepted, display an invalid dialog:
     else:
-        text = "You typed: " + userInput + "\n\nPlease enter a valid command."
+        text = f"You typed: {response}\n\nPlease enter a valid command."
         dialog.info_dialog(title="Invalid", message=text, width="200")
 
-# If the exit code was 1, display a cancel dialog:
-elif retCode == 1:
+# If the exit status was 1, display a cancel dialog:
+elif status == 1:
     text = "You pressed the Esc key or the Cancel button."
     dialog.info_dialog(title="Cancelled", message=text, width="200") 
 
-# If the exit code was anything other than 0 or 1, display an error dialog:
+# If the exit status was anything other than 0 or 1, display an error dialog:
 else:
     text = "Something went wrong."
     dialog.info_dialog(title="Error", message=text, width="200") 
@@ -125,15 +125,15 @@ else:
 
 ```python
 # Create a variable for the return code and the date and put the chosen date's value into the date variable:
-retCode, date = dialog.calendar(title="Choose a date")
+status, date = dialog.calendar(title="Choose a date")
 # Use the following line instead if you'd like to control the format of the date:
-# retCode, date = dialog.calendar(title="Choose a date", format="%d-%m-%y")
+# status, date = dialog.calendar(title="Choose a date", format="%d-%m-%y")
 
 # If no date is chosen and the Cancel button is clicked, the Esc key is pressed, or the dialog window is closed:
-if retCode:
+if status:
     # Create a message and display it in a dialog:
-    myMessage = "No date was chosen."
-    dialog.info_dialog(title="Cancelled", message=myMessage, width="200")
+    text = "No date was chosen."
+    dialog.info_dialog(title="Cancelled", message=text, width="200")
 else:
     # Display the value of the date variable in a dialog:
     dialog.info_dialog(title="The date you chose is:", message=date, width="200")
@@ -147,13 +147,13 @@ else:
 
 ```python
 # Create a variable for the return code and the date and put the chosen date's value into the date variable:
-retCode, date = dialog.calendar(title="Choose a date", format="%d-%m-%y")
+status, date = dialog.calendar(title="Choose a date", format="%d-%m-%y")
 
 # If no date is chosen and the Cancel button is clicked, the Esc key is pressed, or the dialog window is closed:
-if retCode:
+if status:
     # Create a message and display it in a dialog:
-    myMessage = "No date was chosen."
-    dialog.info_dialog(title="Cancelled", message=myMessage, width="200")
+    text = "No date was chosen."
+    dialog.info_dialog(title="Cancelled", message=text, width="200")
 else:
     # Display the value of the date variable in a dialog:
     dialog.info_dialog(title="The date you chose is:", message=date, width="200")
@@ -161,13 +161,13 @@ else:
 Here's a similar script that gives you format control and pastes the chosen date into the currently-active window:
 ```python
 # Create a variable for the return code and the date and put the chosen date's value into the date variable:
-retCode, date = dialog.calendar(title="Choose a date", format="%d-%m-%Y")
+status, date = dialog.calendar(title="Choose a date", format="%d-%m-%Y")
 
 # If no date is chosen and the Cancel button is clicked, the Esc key is pressed, or the dialog window is closed:
-if retCode:
+if status:
     # Create a message and display it in a dialog:
-    myMessage = "No date was chosen."
-    dialog.info_dialog(title="Cancelled", message=myMessage, width="200")
+    text = "No date was chosen."
+    dialog.info_dialog(title="Cancelled", message=text, width="200")
 else:
     # Paste the date into the currently-active window:
     keyboard.send_keys(date)
