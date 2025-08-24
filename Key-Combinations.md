@@ -170,11 +170,26 @@ keyboard.release_key("e")
 
 ## Notes:
 
-#### About the keyboard.send_key() and keyboard.send_keys() methods and case:
-When using the ```keyboard.send_key()``` method, AutoKey doesn't press the **Shift** key on keys that have more than one value.
-When using the ```keyboard.send_keys()``` method, AutoKey presses the **Shift** key on keys that have more than one value.
-The alphabet keys, for example, each only have one value on them, so those will be lower-case (even if the Caps Lock key is enabled).
-To send single-value keys in upper-case, you'd have to explicitly tell AutoKey to send a press of the **Shift** key before a press of the single-value key.
+#### Effect of keyboard.send_key() and keyboard.send_keys() on case
+The `keyboard.send_key()` and `keyboard.send_keys()` API calls affect what's sent in different ways depending on the type of key that's sent.
+* Each one has a different effect on **double-value keys**:
+  * The `keyboard.send_key()` API call:
+    * **doesn't** press the **Shift** key when default key values are sent
+    * **doesn't** press the **Shift** key when alternate (shifted) key values are sent.
+  * The `keyboard.send_keys()` API call
+    * **doesn't** press the **Shift** key when default key values are sent.
+    * **does** press the **Shift** key when alternate (shifted) key values are sent.
+  * Examples:
+    * `keyboard.send_key("*")` sends **8**
+    * `keyboard.send_key("8")` sends **8**
+    * `keyboard.send_keys("*")` sends **\***
+    * `keyboard.send_keys("8")` sends **8**
+* Each one has a different effect on **single-value keys**:
+  * Letter keys only have one value on them, so they are always sent in lower-case even if the the **Caps Lock** key is enabled or the **Shift** key is held down while the script is triggered. The `keyboard.send_keys()` API call can be used to send upper-case letters by adding the **Shift** key before any letter that should be upper-case.
+  * Examples:
+    * `keyboard.send_keys("<shift>+a")` sends **A**
+    * `keyboard.send_keys("<shift>+abc")` sends **Abc**
+    * `keyboard.send_keys("<shift>+a<shift>+b<shift>+c")` sends **ABC**
 
 #### Get the key code of any key:
 In Linux, you can run the ```xev``` command in a terminal window and then press any key(s) to get their their keycode(s). Mac and Windows may offer something similar.
