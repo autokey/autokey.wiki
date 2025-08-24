@@ -185,7 +185,8 @@ The `keyboard.send_key()` and `keyboard.send_keys()` API calls affect what's sen
     * `keyboard.send_keys("*")` sends **\***
     * `keyboard.send_keys("8")` sends **8**
 * Each one has a different effect on **single-value keys**:
-  * Letter keys only have one value on them, so they are always sent in lower-case even if the the **Caps Lock** key is enabled or the **Shift** key is held down while the script is triggered. The `keyboard.send_keys()` API call can be used to send upper-case letters by adding the **Shift** key before any letter that should be upper-case.
+  * Letter keys only have one value on them, so they are always sent in lower-case even if the the **Caps Lock** key is enabled or the **Shift** key is held down while the script is triggered.
+  * The `keyboard.send_keys()` API call can be used to send upper-case letters by adding the **Shift** key before any letter that should be upper-case.
   * Examples:
     * `keyboard.send_keys("<shift>+a")` sends **A**
     * `keyboard.send_keys("<shift>+abc")` sends **Abc**
