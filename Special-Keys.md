@@ -53,13 +53,13 @@ The below table lists all the names used for special keys.
 | RIGHT | \<right> |
 | SCROLL_LOCK | \<scroll_lock> |
 | SHIFT | \<shift> |
-| SPACE | (space character) |
+| SPACE * | (space character) |
 | SUPER | \<super> |
 | TAB | \<tab> |
 | UP | \<up> |
 
 * _**F1-F35**: The \<F13>-\<F35> keys were present on some keyboards in the 80s. Although those are no longer present on modern keyboards, X11 still supports these keys. You can assign them as hotkeys in applications and use them from within AutoKey to trigger the assigned actions. Application support for the upper Function keys varies, as some GUI toolkits may not support them._
-
+* _**SPACE**: AutoKey doesn't have a name for the space-bar. The **(space character)** entry in the **String** column is a suggestion rather than a name and it lets you know that an actual space should be used in API calls._
 
 
 # Customized special keys
