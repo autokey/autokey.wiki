@@ -58,7 +58,9 @@ The below table lists all the names used for special keys.
 | TAB | \<tab> |
 | UP | \<up> |
 
-_*: \<F13>-\<F35> were present on some keyboards in the 80s. Although those are no longer present on modern keyboards, X11 still supports these keys. You can assign those keys as hotkeys in applications and use them from within AutoKey to trigger the assigned actions. Application support for the upper Function keys varies, as some GUI toolkits may not support them._
+* _**F1-F35**: The \<F13>-\<F35> keys were present on some keyboards in the 80s. Although those are no longer present on modern keyboards, X11 still supports these keys. You can assign them as hotkeys in applications and use them from within AutoKey to trigger the assigned actions. Application support for the upper Function keys varies, as some GUI toolkits may not support them._
+
+
 
 # Customized special keys
 Keys that aren't listed in the AutoKey API can still be pressed and released as long as you know their X keycodes. In Linux, you can run the **xev** command in a terminal window and then press a key to see its data. There will be a lot of output that will be duplicated each time you press and release a key, because the xev command reacts to a key press and a key release as separate events. What you'll be looking for is the number after **keycode** in the output.
