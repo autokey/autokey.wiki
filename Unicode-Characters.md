@@ -168,3 +168,52 @@ Or the same thing as a one-liner:
 keyboard.send_keys("<ctrl>+c<p><ctrl>+v</p>")
 ```
 _Thanks go to Johnny Rosenberg and Kreezxil for coming up with this approach._
+
+## Emojis
+
+### About emojis
+Emojis pose some unique challenges because they're reliant not only on the choices made in AutoKey, but also on the environment they're being using in. As a result, it can be tricky to figure out just the right combination of options and/or settings and/or environment when working with emojis. Below are some examples with possible results and some troubleshooting suggestions.
+
+### Emojis in phrases
+* **Phrase examples with shortcodes:**
+  * Phrase:
+    * Example phrase name: moon
+    * Example abbreviation: `moon`
+    * Example phrase contents: `:moon:`
+  * Result:
+    * **Paste using Clipboard(Ctrl+Shift+V)** pastes nothing.
+    * **Paste using Clipboard(Ctrl+V)** pastes the raw contents of the phrase (:moon:).
+    * **Paste using Clipboard(Shift+Insert)** pastes the raw contents of the phrase (:moon:).
+    * **Paste using Keyboard:** Using the **default** or the **Trigger immediately (don't require a trigger character)** or the **Trigger when typed as part of a word** abbreviation settings in various programs produces either the raw contents of the phrase (:moon:) or nonsense or nothing or the Unicode HEX (1f314) or the 🌔 emoji. 
+
+* **Phrase examples with emojis:**
+  * Phrase:
+    * Example phrase name: moon
+    * Example abbreviation: `moon`
+    * Example phrase contents: `🌔`
+  * Result:
+    * **Paste using Clipboard(Ctrl+Shift+V)** pastes nothing.
+    * **Paste using Clipboard(Ctrl+V)** pastes the `🌔` emoji.
+    * **Paste using Clipboard(Shift+Insert)** pastes the `🌔` emoji.
+    * **Paste using Keyboard:** Using the **default** or the **Trigger immediately (don't require a trigger character)** or the **Trigger when typed as part of a word** abbreviation settings in various programs produces either nothing or the 🌔 emoji. 
+
+### Emojis in scripts
+* **Script examples with shortcodes:**
+  * Script:
+    * Example script name: moon
+    * Example abbreviation: `moon`
+    * Example script contents: `keyboard.send_keys(":moon:")`
+  * Result:
+    * Using the **default** or the **Trigger immediately (don't require a trigger character)** or the **Trigger when typed as part of a word** abbreviation settings in various programs produces either nonsense or the raw contents of the keyboard API call (:moon:)or the 🌔 emoji.
+* **Script examples with emojis:**
+  * Script:
+    * Example script name: moon
+    * Example abbreviation: `moon`
+    * Example script contents: `keyboard.send_keys("🌔")`
+  * Result:
+    * Using the **default** or the **Trigger immediately (don't require a trigger character)** or the **Trigger when typed as part of a word** abbreviation settings in various programs produces either nonsense or the Unicode HEX (1f314) or the 🌔 emoji.
+
+### Emoji troubleshooting
+* The various phrase options and abbreviation settings can influence the output, so it can be helpful to try various combinations of any or all of them to get the desired result.
+* The target program can also affect whether or not an emoji is displayed or how it's displayed (one program may display the shortcode while the other renders it as an emoji, etc.), so you may be able to get around a resistant program by using a different program with AutoKey and then copying and pasting that program's text into the target program.
+* If a phrase works best for you and you'd like to use a script, you can [run a phrase from a script](https://github.com/autokey/autokey/wiki/Advanced-Scripts#run-an-autokey-phrase-from-an-autokey-script) to get the desired effect.
