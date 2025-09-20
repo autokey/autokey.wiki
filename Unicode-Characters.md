@@ -1,6 +1,6 @@
 There's a bit of a trick to using Unicode characters in AutoKey scripts and phrases without first putting them onto the clipboard. The syntax varies slightly depending on whether you're printing one or more Unicode characters or interspersing the Unicode characters with single characters. Below are some examples.
 
-## IN PHRASES:
+## Unicode characters in phrases:
 You can use the key-combination that creates a Unicode character inside of a phrase and it will be converted to a Unicode character. No quotes are needed around it and spaces or plus signs should be used after the key-combinations.
 
 ### Important rules to keep in mind:
@@ -58,7 +58,7 @@ Result:
 
 fooĈfooĈfoo
 
-## IN SCRIPTS:
+## Unicode characters in scripts:
 
 ### Important rules to keep in mind:
 - You should use `keyboard.send_keys()` for these, because they're multi-byte characters.
