@@ -225,3 +225,11 @@ Emojis pose some unique challenges because they're reliant not only on the choic
 * The various phrase options and abbreviation settings can influence the output, so it can be helpful to try various combinations of any or all of them to get the desired result.
 * The target program can also affect whether or not an emoji is displayed or how it's displayed (one program may display the shortcode while the other renders it as an emoji, etc.), so you may be able to get around a resistant program by using a different program with AutoKey and then copying and pasting that program's text into the target program.
 * If a phrase works best for you and you'd like to use a script, you can [run a phrase from a script](https://github.com/autokey/autokey/wiki/Advanced-Scripts#run-an-autokey-phrase-from-an-autokey-script) to get the desired effect.
+* If it's still not possible to work with an emoji, the Unicode Consortium provides a [full list of emoji characters](https://www.unicode.org/emoji/charts/full-emoji-list.html) that includes the Unicode for each one. Some or all of them can be accessed by using the [Unicode characters in phrases](https://github.com/autokey/autokey/wiki/Unicode-Characters#unicode-characters-in-phrases) steps above. For example, any of these commands will produce a moon emoji:
+  ```python
+  keyboard.send_keys("<ctrl>+<shift>+u1f314 ")
+  keyboard.send_keys("<ctrl>+<shift>+u1f314+")
+  keyboard.send_keys("<ctrl>+<shift>+u+1f314 ")
+  keyboard.send_keys("<ctrl>+<shift>+u+1f314+")
+  ```
+
