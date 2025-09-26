@@ -9,7 +9,7 @@ The AutoKey script: [Emoji Select List.py](https://github.com/user-attachments/f
 
 This script uses the <code>list_menu</code> method of the <code>dialog</code> class.  The class has [other methods available to create other dialog styles](https://autokey.github.io/api/gtkdialog.html).
 
-The <code>dialog</code> class is built on top of the Zenity application.  Under the covers, it is making calls to that application to display these dialogs.
+The <code>dialog</code> class is built on top of the Zenity (Gnome/Gtk) and KDialog (KDE/Qt) applications.  Under the covers, it is making calls to those applications to display these dialogs.
 
 ## Using a GUI Toolkit
 This emoji toolbar was created using the Python tkinter GUI toolkit.  When you click an emoji button, the keystrokes to type that emoji character are output.
