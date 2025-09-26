@@ -4,7 +4,6 @@
 
 * [Unicode characters in phrases](#unicode-characters-in-phrases)
 * [Unicode characters in scripts](#unicode-characters-in-scripts)
-* [Troubleshooting Unicode Character Output Issues](#troubleshooting-unicode-character-output-issues)
 * [Emojis](#emojis)
 
 ## About
@@ -177,20 +176,6 @@ Or the same thing as a one-liner:
 keyboard.send_keys("<ctrl>+c<p><ctrl>+v</p>")
 ```
 _Thanks go to Johnny Rosenberg and Kreezxil for coming up with this approach._
-
-### Troubleshooting Unicode Character Output Issues
-
-Problems occasionally occur where a <code>keyboard.send_keys("&lt;ctrl>+&lt;shift>+u1f600 ")</code> call in a script does not result in the unicode character being typed.  Instead the "1f600" escape code, or some portion of it, is typed out.  This appears to be caused by AutoKey sending out keystrokes too fast, faster than the application/system can process them.  There is a configuration parameter in AutoKey that controls how fast AutoKey types.  Open the AutoKey main window and click Edit⇒Preferences.  At the bottom of the window is a parameter called "Uinput Keystroke Delay."  If you make this number bigger, AutoKey types slower and unicode character output gets better.  As a test, I set it to 100ms (⅒ of a second) and my unicode output problems went away.  This is a global setting however, it affects everything AutoKey does, and that can be really annoying.  Thankfully, this setting can be temporarily changed inside a script that is typing unicode characters and then restored to its original value.
-
-    import autokey.configmanager.configmanager as cm
-    import autokey.configmanager.configmanager_constants as cm_constants
-    saved_delay = cm.ConfigManager.SETTINGS[cm_constants.DELAY] 
-    cm.ConfigManager.SETTINGS[cm_constants.DELAY] = 100
-    keyboard.send_keys("<ctrl>+<shift>+u1f600 ")
-    time.sleep(0.3)
-    cm.ConfigManager.SETTINGS[cm_constants.DELAY] = saved_delay
-
-There is a little bit of complexity built into this code, caused by the fact that AutoKey's output to the keyboard device is queued and is asynchronous.  In other words, the script does not wait for the keystrokes sent by <code>keyboard.send_keys()</code> to be sent to the application/system before it continues.  Without the call to <code>time.sleep()</code>, the script would reset the DELAY back to its global value before the keystrokes were actually sent.  So, without the <code>time.sleep()</code>, this code wouldn't be any different than a naked call to <code>keyboard.send_keys()</code>.  The <code>time.sleep()</code> keeps the 100ms DELAY in effect long enough for the critical part of the key combination (the Crtl+Shift+u keypress) to be fully processed.
 
 ## Emojis
 
