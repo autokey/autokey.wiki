@@ -5,7 +5,7 @@ The Autokey scripting API includes a [dialog class](https://autokey.github.io/ap
 
 <img width="599" height="604" alt="Screenshot of the Emoji Pop-up Dialog Box" src="https://github.com/user-attachments/assets/bc5f9e75-646a-4ca3-a9a4-05234ff87767" />
 
-The AutoKey script: [Emoji List Dialog.py](https://github.com/user-attachments/files/22563760/Emoji.List.Dialog.py)
+The AutoKey script: [Emoji Select List.py](https://github.com/user-attachments/files/22540186/Emoji.Select.List.py)
 
 This script uses the <code>list_menu</code> method of the <code>dialog</code> class.  The class has [other methods available to create other dialog styles](https://autokey.github.io/api/gtkdialog.html).
 
@@ -16,7 +16,7 @@ This emoji toolbar was created using the Python tkinter GUI toolkit.  When you c
 
 <img width="476" height="202" alt="Screenshot of the Emoji Pop-up Toolbar" src="https://github.com/user-attachments/assets/a8fa0797-eff3-41d3-b370-e901f48fc55d" />
 
-The AutoKey script: [Emoji Popup.py](https://github.com/user-attachments/files/22563762/Emoji.Popup.py)
+The AutoKey script: [Emoji Popup.py](https://github.com/user-attachments/files/22540537/Emoji.Popup.py)
 
 Please see the [Python tkinter documentation](https://docs.python.org/3/library/tkinter.html) for details on using tkinter.  There are tons of tutorials and tkinter discussions on the 'net.  Please do a search on any questions that may come up.  There are many other Python GUI toolkits that could be used instead of tkinter.  PyQt, Kivy, wxPython, and pySimpleGUI are some of the more popular.  There are more.
 
