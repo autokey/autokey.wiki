@@ -1,5 +1,6 @@
 ## Contents
 * [Create a phrase from a script](#create-a-phrase-from-a-script)
+* [Create one or more phrases from a CSV file](#create-one-or-more-phrases-from-a-CSV-file)
 
 ## Create a phrase from a script:
 - **Author**: Elliria
@@ -15,4 +16,38 @@
   engine.create_phrase(folder, phrase_name, phrase_contents)
   # Display a closing dialog:
   dialog.info_dialog("Info", "Done. Close and reopen AutoKey to see the phrase.")
+  ```
+## Create one or more phrases from a CSV file:
+- **Author**: Elliria
+- **Purpose** This script reads the contents of the specified CSV file row by row and creates a new phrase from each row while ignoring empty rows. This script was successfully tested in AutoKey 0.95.10.
+  ```python
+  # Import the CSV module:
+  import csv
+  # Try to open the CSV file and create one or more phrases from it:
+  try:
+      # Store a starting value for the row_count variable:
+      row_count = 0
+      # Store the path to the CSV file in a variable:
+      file_path = "/home/elliria/Desktop/example.csv"
+      # Store the folder that the phrases are in in a variable:
+      folder = engine.get_folder("My Phrases")
+      # Open the CSV file:
+      with open(file_path,'r') as csvfile:
+          for row in csv.reader(csvfile):
+              # If the row isn't empty after stripping:
+              if str(row).strip():
+                  # Add 1 to the line_count value:
+                  row_count += 1
+                  # Store a phrase name that uses the current row_count:
+                  phrase_name = f"Phrase{row_count}"
+                  # Create the new phrase:
+                  engine.create_phrase(folder, phrase_name, str(row))
+          # Display a closing dialog:
+          dialog.info_dialog("Info", "Done. Close and reopen AutoKey to see them.")                
+  # If the file doesn't exist:
+  except FileNotFoundError:
+      # Display an error dialog:
+      dialog.info_dialog("Error", f"File not found: {file_path}")
+      # Exit without continuing the script:
+      exit()
   ```
