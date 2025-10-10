@@ -1,6 +1,7 @@
 ## Contents
 * [Create a phrase from a script](#create-a-phrase-from-a-script)
 * [Create one or more phrases from a CSV file](#create-one-or-more-phrases-from-a-CSV-file)
+* [Create one or more phrases from a text file](#create-one-or-more-phrases-from-a-text-file)
 
 ## Create a phrase from a script:
 - **Author**: Elliria
@@ -44,6 +45,39 @@
                   engine.create_phrase(folder, phrase_name, str(row))
           # Display a closing dialog:
           dialog.info_dialog("Info", "Done. Close and reopen AutoKey to see them.")                
+  # If the file doesn't exist:
+  except FileNotFoundError:
+      # Display an error dialog:
+      dialog.info_dialog("Error", f"File not found: {file_path}")
+      # Exit without continuing the script:
+      exit()
+  ```
+
+## Create one or more phrases from a text file:
+- **Author**: Elliria
+- **Purpose** This script reads the contents of the specified text file line by line and creates a new phrase from each line while ignoring empty lines. This script was successfully tested in AutoKey 0.95.10.
+  ```python
+  # Try to open the text file and create one or more phrases from it:
+  try:
+      # Store a starting value for the line_count variable:
+      line_count = 0
+      # Store the path to the text file in a variable:
+      file_path = "/home/elliria/Desktop/example.txt"
+      # Store the folder that the phrases are in in a variable:
+      folder = engine.get_folder("My Phrases")
+      # Open the file:
+      with open(file_path, "r") as f:
+          for line in f:
+              # If the line isn't empty after stripping:
+              if line.strip():
+                  # Add 1 to the line_count value:
+                  line_count += 1
+                  # Store a phrase name that uses the current line_count:
+                  phrase_name = f"Phrase{line_count}"
+                  # Create the new phrase:
+                  engine.create_phrase(folder, phrase_name, line)
+      # Display a closing dialog:
+      dialog.info_dialog("Info", "Done. Close and reopen AutoKey to see them.")
   # If the file doesn't exist:
   except FileNotFoundError:
       # Display an error dialog:
