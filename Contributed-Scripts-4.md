@@ -21,6 +21,7 @@
 ## Create one or more phrases from a CSV file:
 - **Author**: Elliria
 - **Purpose** This script reads the contents of the specified CSV file row by row and creates a new phrase from each row while ignoring empty rows. This script was successfully tested in AutoKey 0.95.10.
+- **Note** Customize the script by replacing the example **file_path** and **folder** locations with those you'd like to use.
   ```python
   # Import the CSV module:
   import csv
@@ -56,6 +57,7 @@
 ## Create one or more phrases from a text file:
 - **Author**: Elliria
 - **Purpose** This script reads the contents of the specified text file line by line and creates a new phrase from each line while ignoring empty lines. This script was successfully tested in AutoKey 0.95.10.
+- **Note** Customize the script by replacing the example **file_path** and **folder** locations with those you'd like to use.
   ```python
   # Try to open the text file and create one or more phrases from it:
   try:
