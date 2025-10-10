@@ -5,6 +5,7 @@ These pages contain example scripts and user-contributed scripts to demonstrate 
   * [Contributed Scripts 1](https://github.com/autokey/autokey/wiki/Contributed-Scripts-1)
   * [Contributed Scripts 2](https://github.com/autokey/autokey/wiki/Contributed-Scripts-2)
   * [Contributed Scripts 3](https://github.com/autokey/autokey/wiki/Contributed-Scripts-3)
+  * [Contributed Scripts 4](https://github.com/autokey/autokey/wiki/Contributed-Scripts-4)
   * [Mouse Control](https://github.com/autokey/autokey/wiki/Mouse-Control)
   * [Using Pop‐Up Windows and Dialog Boxes in AutoKey Scripts](https://github.com/autokey/autokey/wiki/Using-Pop%E2%80%90Up-Windows-and-Dialog-Boxes-in-AutoKey-Scripts)
 
