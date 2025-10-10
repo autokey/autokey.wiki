@@ -100,3 +100,7 @@
   * [Press and hold a mouse button](https://github.com/autokey/autokey/wiki/Mouse-Control#press-and-hold-a-mouse-button)
   * [See also](https://github.com/autokey/autokey/wiki/Mouse-Control#see-also)
 
+## Contents of Using Pop‐Up Windows and Dialog Boxes in AutoKey Scripts
+* [Using the Built-in AutoKey Script dialog Class](https://github.com/autokey/autokey/wiki/Using-Pop%E2%80%90Up-Windows-and-Dialog-Boxes-in-AutoKey-Scripts#using-the-built-in-autokey-script-dialog-class)
+* [Using a GUI Toolkit](https://github.com/autokey/autokey/wiki/Using-Pop%E2%80%90Up-Windows-and-Dialog-Boxes-in-AutoKey-Scripts#using-a-gui-toolkit)
+  * [tkinter GUI Toolkit Prerequisites](https://github.com/autokey/autokey/wiki/Using-Pop%E2%80%90Up-Windows-and-Dialog-Boxes-in-AutoKey-Scripts#tkinter-gui-toolkit-prerequisites)
