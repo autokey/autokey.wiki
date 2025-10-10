@@ -89,6 +89,10 @@
 * [Cycle Through Firefox Tabs](https://github.com/autokey/autokey/wiki/Contributed-Scripts-3#cycle-through-firefox-tabs)
 * [Perform Custom Action on Custom Window](https://github.com/autokey/autokey/wiki/Contributed-Scripts-3#perform-custom-action-on-custom-window)
 
+## Contents of Contributed Scripts 4
+
+* [Create a phrase from a script](https://github.com/autokey/autokey/wiki/Contributed-Scripts-4#create-a-phrase-from-a-script)
+
 ## Contents of Mouse Control
   * [Before you begin](https://github.com/autokey/autokey/wiki/Mouse-Control#before-you-begin)
     * [Get the current mouse coordinates](https://github.com/autokey/autokey/wiki/Mouse-Control#get-the-current-mouse-coordinates)
