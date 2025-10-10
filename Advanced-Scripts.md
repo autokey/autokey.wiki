@@ -35,7 +35,6 @@
 * [Recipe Builder for Minecraft and Extended Crafting if using The Kabbalah Block Mod](#recipe-builder-for-minecraft-and-extended-crafting-if-using-the-kabbalah-block-mod)
 * [Dynamically create a toggled HTML details block](#dynamically-create-a-toggled-html-details-block)
 * [Programmatically toggle AutoKey service](#programmatically-toggle-autokey-service)
-* [[Using Pop‐Up Windows and Dialog Boxes in AutoKey Scripts]]
 
 ## Introduction
 This page contains user-contributed scripts to demonstrate the **advanced** capabilities of AutoKey's scripting service.
