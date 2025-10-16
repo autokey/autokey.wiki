@@ -47,7 +47,7 @@ AutoKey releases can be downloaded from [releases](https://github.com/autokey/au
 Either use the supplied Debian packages attached to the GitHub release, or build your own Debian packages.
 
 Using the pre-built packages:\
-Chose the GUI you want and then download the `autokey-common_${VERSION}_all.deb` package plus the chosen frontend package (`autokey-gtk_${VERSION}_all.deb` or `autokey-qt_${VERSION}_all.deb`) to a directory on your system.
+Choose the GUI you want and then download the `autokey-common_${VERSION}_all.deb` package plus the chosen frontend package (`autokey-gtk_${VERSION}_all.deb` or `autokey-qt_${VERSION}_all.deb`) to a directory on your system.
 
 Building your own packages is described on [this](https://github.com/autokey/autokey/wiki/Packaging) page.
 
