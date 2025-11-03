@@ -35,6 +35,7 @@
 * [Recipe Builder for Minecraft and Extended Crafting if using The Kabbalah Block Mod](#recipe-builder-for-minecraft-and-extended-crafting-if-using-the-kabbalah-block-mod)
 * [Dynamically create a toggled HTML details block](#dynamically-create-a-toggled-html-details-block)
 * [Programmatically toggle AutoKey service](#programmatically-toggle-autokey-service)
+* [Desktop and System Specs similar to Neofetch](#system-specs)
 
 ## Introduction
 This page contains user-contributed scripts to demonstrate the **advanced** capabilities of AutoKey's scripting service.
@@ -1666,4 +1667,307 @@ dbus-send  --type=method_call --print-reply --dest=org.autokey.Service /AppServi
 - option 3: have DBus call the resume function:
 ```shell
 dbus-send  --type=method_call --print-reply --dest=org.autokey.Service /AppService org.autokey.Service.run_script string:resume_autokey
+```
+
+## System Specs
+
+**Author**: [kreezxil](https://kreezcraft.com)
+
+**Description**: Obtain desktop environment and system level specifications, and output either or both to Discord, or a text editor. There is an option to specify which apps respect the <shift>+<enter> key sequence, so that the output looks like nice. Very similar to Neofetch.
+
+**Recommend Phrase**: .specs
+
+```python
+# AutoKey (Python 3) script: dynamic OS + System specs with DE details
+# Context-aware newline handling (Discord/Slack vs editors)
+# No sudo required.
+
+import os
+import subprocess
+import re
+from pathlib import Path
+
+# ---------- CONFIG ----------
+USE_SHIFT_ENTER_BY_DEFAULT = False  # fallback if app not matched
+APPS_REQUIRE_SHIFT_ENTER = [        # apps where Shift+Enter inserts a newline (Enter would "send")
+    "discord", "slack"
+]
+APPS_IGNORE_SHIFT_ENTER = [         # apps/editors where Shift+Enter is ignored; use Enter
+    "pulsar", "atom", "code", "codium", "sublime", "gedit", "kate", "notepadqq", "geany"
+]
+
+# ---------- helpers ----------
+
+def sh(cmd):
+    try:
+        out = subprocess.check_output(cmd, shell=True, stderr=subprocess.DEVNULL)
+        return out.decode("utf-8", errors="ignore").strip()
+    except Exception:
+        return ""
+
+def first_line(s):
+    return s.splitlines()[0].strip() if s else ""
+
+def read_file(path):
+    try:
+        return Path(path).read_text(encoding="utf-8", errors="ignore").strip()
+    except Exception:
+        return ""
+
+def have_cmd(cmd_name):
+    return bool(sh(f"command -v {cmd_name}"))
+
+def capture_version_line(cmd, pattern=r"([0-9]+\.[0-9]+(\.[0-9]+)?)"):
+    out = sh(cmd)
+    if not out:
+        return "", ""
+    m = re.search(pattern, out)
+    ver = m.group(1) if m else ""
+    return out.strip(), ver
+
+# ---------- OS / session ----------
+
+def get_os_name():
+    txt = read_file("/etc/os-release")
+    if txt:
+        m = re.search(r'^PRETTY_NAME="?(.*?)"?$', txt, re.M | re.I)
+        if m:
+            return m.group(1)
+    return first_line(sh("lsb_release -d | cut -d: -f2")) or "Unknown Linux"
+
+def get_kernel():
+    ver = sh("uname -r")
+    arch = sh("uname -m")
+    return f"{ver} ({arch})" if ver and arch else ver or "Unknown kernel"
+
+def get_de_and_session():
+    de = os.environ.get("XDG_CURRENT_DESKTOP") or os.environ.get("DESKTOP_SESSION") or ""
+    de = first_line(de)
+    if de:
+        de = de.replace("X-Cinnamon", "Cinnamon").replace("GNOME-Classic", "GNOME")
+    sess = os.environ.get("XDG_SESSION_TYPE") or ""
+    sess = first_line(sess).upper()
+    return de, sess
+
+# ---------- Desktop Environment details (generic) ----------
+
+def gtk_version_guess():
+    if have_cmd("pkg-config"):
+        gtk4 = first_line(sh("pkg-config --modversion gtk4"))
+        if gtk4:
+            return f"GTK Version: {gtk4}"
+        gtk3 = first_line(sh("pkg-config --modversion gtk+-3.0"))
+        if gtk3:
+            return f"GTK Version: {gtk3}"
+    py_gtk = sh('python3 - << "PY"\ntry:\n import gi\n gi.require_version("Gtk", "3.0")\n from gi.repository import Gtk\n print(f"{Gtk.get_major_version()}.{Gtk.get_minor_version()}.{Gtk.get_micro_version()}")\nexcept Exception:\n print("")\nPY')
+    py_gtk = first_line(py_gtk)
+    if py_gtk:
+        return f"GTK Version: {py_gtk}"
+    return ""
+
+def qt_version_guess():
+    if have_cmd("qtpaths"):
+        v = first_line(sh("qtpaths --qt-version"))
+        if v:
+            return f"Qt Version: {v}"
+    if have_cmd("qmake"):
+        raw, ver = capture_version_line("qmake -v | grep -i 'Qt version'")
+        if ver:
+            return f"Qt Version: {ver}"
+    return ""
+
+def get_de_bits():
+    """
+    Detect active desktop environment and return a list of version details for it.
+    """
+    de_env, _ = get_de_and_session()
+    de_upper = (de_env or "").upper()
+    bits = []
+
+    # Cinnamon
+    if "CINNAMON" in de_upper or have_cmd("cinnamon"):
+        _, cinn_ver = capture_version_line("cinnamon --version")
+        if cinn_ver:
+            bits.append(f"Cinnamon Version: {cinn_ver}")
+        if have_cmd("muffin"):
+            _, mf_ver = capture_version_line("muffin --version")
+            if mf_ver:
+                bits.append(f"Muffin Version: {mf_ver}")
+        gtk = gtk_version_guess()
+        if gtk:
+            bits.append(gtk)
+        return bits
+
+    # KDE Plasma
+    if "KDE" in de_upper or "PLASMA" in de_upper or have_cmd("plasmashell"):
+        raw, ver = capture_version_line("plasmashell --version")
+        if ver:
+            bits.append(f"KDE Plasma Version: {ver}")
+        if have_cmd("kf5-config"):
+            kf_raw = sh("kf5-config --version")
+            m = re.search(r'KDE Frameworks\s*([0-9.]+)', kf_raw or "", re.I)
+            if m:
+                bits.append(f"KDE Frameworks Version: {m.group(1)}")
+        qt = qt_version_guess()
+        if qt:
+            bits.append(qt)
+        return bits
+
+    # GNOME
+    if "GNOME" in de_upper or have_cmd("gnome-shell"):
+        _, g_ver = capture_version_line("gnome-shell --version")
+        if g_ver:
+            bits.append(f"GNOME Shell Version: {g_ver}")
+        gtk = gtk_version_guess()
+        if gtk:
+            bits.append(gtk)
+        return bits
+
+    # XFCE
+    if "XFCE" in de_upper or have_cmd("xfce4-session"):
+        _, x_ver = capture_version_line("xfce4-session --version")
+        if x_ver:
+            bits.append(f"XFCE Session Version: {x_ver}")
+        if have_cmd("xfwm4"):
+            _, wm_ver = capture_version_line("xfwm4 --version")
+            if wm_ver:
+                bits.append(f"XFWM4 Version: {wm_ver}")
+        gtk = gtk_version_guess()
+        if gtk:
+            bits.append(gtk)
+        return bits
+
+    # MATE
+    if "MATE" in de_upper or have_cmd("mate-session"):
+        _, m_ver = capture_version_line("mate-session --version")
+        if m_ver:
+            bits.append(f"MATE Session Version: {m_ver}")
+        if have_cmd("marco"):
+            _, marco_ver = capture_version_line("marco --version")
+            if marco_ver:
+                bits.append(f"Marco Version: {marco_ver}")
+        gtk = gtk_version_guess()
+        if gtk:
+            bits.append(gtk)
+        return bits
+
+    # Fallback: unknown DE — try GTK/Qt if present
+    gtk = gtk_version_guess()
+    if gtk:
+        bits.append(gtk)
+    qt = qt_version_guess()
+    if qt:
+        bits.append(qt)
+    return bits
+
+# ---------- hardware/system ----------
+
+def get_cpu():
+    model = sh("lscpu | awk -F: '/Model name/ {sub(/^ +/, \"\", $2); print $2; exit}'")
+    if not model:
+        model = sh("awk -F: '/model name/ {print $2; exit}' /proc/cpuinfo").strip()
+    cpus = sh("lscpu | awk '/^CPU\\(s\\):/ {print $2; exit}'") or sh("nproc")
+    model = re.sub(r'\s+', ' ', model).strip()
+    if cpus and model:
+        return f"Processors: {cpus} × {model}"
+    if cpus:
+        return f"Processors: {cpus}"
+    return "Processors: Unknown"
+
+def get_mem():
+    mem = sh("free -h | awk '/^Mem:/ {print $2}'")
+    return f"Memory: {mem} of RAM" if mem else "Memory: Unknown"
+
+def get_gpu():
+    if have_cmd("glxinfo"):
+        dev = sh("glxinfo -B | awk -F: '/Device:/ {print $2; exit}'").strip()
+        if dev:
+            return f"Graphics Processor: {dev.strip()}"
+    vga = sh("lspci | grep -E 'VGA|3D|Display' | head -n1")
+    if vga:
+        vga = re.sub(r'^[0-9a-fA-F:.]+\\s+', '', vga).strip()
+        return f"Graphics Processor: {vga}"
+    return "Graphics Processor: Unknown"
+
+def get_dmi(field_file, label):
+    v = read_file(field_file)
+    return f"{label}: {v}" if v else None
+
+def get_system_vendor_product():
+    out = []
+    manu = get_dmi("/sys/class/dmi/id/sys_vendor", "Manufacturer")
+    prod = get_dmi("/sys/class/dmi/id/product_name", "Product Name")
+    ver  = get_dmi("/sys/class/dmi/id/product_version", "System Version")
+    for x in (manu, prod, ver):
+        if x:
+            out.append(x)
+    return out
+
+# ---------- spec builders ----------
+
+def build_os_specs():
+    osname = get_os_name()
+    kernel = get_kernel()
+    de, sess = get_de_and_session()
+
+    specs = []
+    specs.append(f"Operating System: {osname}")
+    if de:
+        specs.append(f"Desktop Environment: {de}")
+    if sess:
+        specs.append(f"Graphics Platform: {sess}")
+    specs.append(f"Kernel Version: {kernel}")
+    specs.extend(get_de_bits())
+    return specs
+
+def build_sys_specs():
+    specs = []
+    specs.append(get_cpu())
+    specs.append(get_mem())
+    specs.append(get_gpu())
+    specs.extend(get_system_vendor_product())
+    return [s for s in specs if s]
+
+# ---------- newline handling ----------
+
+def pick_newline_key():
+    klass = ""
+    title = ""
+    try:
+        klass = (window.get_active_class() or "").lower()
+    except Exception:
+        pass
+    try:
+        title = (window.get_active_title() or "").lower()
+    except Exception:
+        pass
+
+    def matches_any(words):
+        return any(w in klass or w in title for w in words)
+
+    if matches_any([w.lower() for w in APPS_REQUIRE_SHIFT_ENTER]):
+        return "<shift>+<enter>"
+    if matches_any([w.lower() for w in APPS_IGNORE_SHIFT_ENTER]):
+        return "<enter>"
+    return "<shift>+<enter>" if USE_SHIFT_ENTER_BY_DEFAULT else "<enter>"
+
+# ---------- main ----------
+
+os_specs  = build_os_specs()
+sys_specs = build_sys_specs()
+
+retCode, choice = dialog.list_menu(title='Which specs to show?', options=["os", "system", "both"])
+
+if retCode == 0:
+    if choice == "os":
+        lines = os_specs
+    elif choice == "system":
+        lines = sys_specs
+    else:
+        lines = os_specs + [""] + sys_specs  # blank line divider
+
+    nl = pick_newline_key()
+    for spec in lines:
+        keyboard.send_keys(spec)
+        keyboard.send_keys(nl)
 ```
