@@ -86,6 +86,8 @@ xev -event keyboard | grep -Po '(?<=keycode\s)[^\s]*'
 ```
 A key's keycode can be used in a custom code string. For example, the left Shift key's keycode is 50, so it uses the `<code50>` string, whereas the right Shift key's keycode is 62, so it uses the `<code62>` string.
 
+A key's ASCII code may also be useful at times. The `showkey -a` command in a terminal window displays the ASCII code (decimal value), octal value, and sequence representation of each key that you press until you press the **Ctrl+D** to exit out of it.
+
 # Using special keys
 There are several ways to add special keys to your phrases or scripts:
 
