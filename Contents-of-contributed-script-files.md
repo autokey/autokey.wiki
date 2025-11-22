@@ -33,6 +33,8 @@
 * [Run an AutoKey script from another AutoKey script](https://github.com/autokey/autokey/wiki/Advanced-Scripts#run-an-autokey-script-from-another-autokey-script)
 * [Recipe Builder for Minecraft and Extended Crafting if using The Kabbalah Block Mod](https://github.com/autokey/autokey/wiki/Advanced-Scripts#recipe-builder-for-minecraft-and-extended-crafting-if-using-the-kabbalah-block-mod)
 * [Dynamically create a toggled HTML details block](https://github.com/autokey/autokey/wiki/Advanced-Scripts#dynamically-create-a-toggled-html-details-block)
+* [Programmatically toggle AutoKey service](https://github.com/autokey/autokey/wiki/Advanced-Scripts#programmatically-toggle-autokey-service)
+* [Desktop and System Specs similar to Neofetch](https://github.com/autokey/autokey/wiki/Advanced-Scripts#system-specs)
 
 ## Contents of Basic Scripts
 
