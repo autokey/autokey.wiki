@@ -194,7 +194,7 @@ AutoKey can be used directly from a cloned repository as long as you have all of
       python3 -m autokey.qtui -c
       ```
 8. When you're finished, close AutoKey normally and close the terminal window.
-9. Delete the cloned `autokey` directory if you will no longer need it.
+9. If you're just using this cloned version for testing, you can safely delete the cloned `autokey` directory when you're done.
 
 ## Dependencies
 
