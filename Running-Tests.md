@@ -23,13 +23,15 @@ You can try out the code by cloning it and testing it locally on your machine wi
 3. Run the clone:
    * Run the clone manually:
      1. Change to the **autokey** directory that you just created: `cd autokey`
-     2. Change to the **/lib** directory: `cd lib`
-     3. Run the AutoKey module in either **GTK** or **Qt** mode:
+     2. Create a virtual environment directory inside of the **autokey** directory: `python3 -m venv venv`
+     3. Activate the virtual environment: `source venv/bin/activate`
+     4. Change to the **/lib** directory: `cd lib`
+     5. Run the AutoKey module in either **GTK** or **Qt** mode:
         * AutoKey GTK: `python3 -m autokey.gtkui`
         * AutoKey Qt: `python3 -m autokey.qtui`
    * Run the clone from anywhere by replacing the example `~/Desktop/autokey` path with the path to your clone:
-     * AutoKey GTK: `cd ~/Desktop/autokey; cd lib; python3 -m autokey.gtkui`
-     * AutoKey Qt: `cd ~/Desktop/autokey; cd lib; python3 -m autokey.qtui`
+     * AutoKey GTK: `cd ~/Desktop/autokey; source venv/bin/activate; cd lib; python3 -m autokey.gtkui`
+     * AutoKey Qt: `cd ~/Desktop/autokey; source venv/bin/activate, cd lib; python3 -m autokey.qtui`
 	 * Note that command-line options (like `-c` can be added to the end of any of those AutoKey commands.
 4. When you're finished testing either of those clones, close AutoKey normally.
 5. If you're finished with all of your testing and would like to get rid of the clone, delete the clone's directory. Otherwise, you can keep it and use these steps again for further testing another time.
