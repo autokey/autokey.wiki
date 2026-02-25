@@ -8,7 +8,7 @@ AutoKey examines the XDG_SESSION_TYPE environment variable to determine the envi
 
 ## Installing manually from GitHub
 
-These instructions guide you through the process of installing the "develo" branch of AutoKey locally and running that code in a Python virtual environment.  This is useful if you want to test the code, or if you are a developer who wants to work with the code.
+These instructions guide you through the process of installing the "develop" branch of AutoKey locally and running that code in a Python virtual environment.  This is useful if you want to test the code, or if you are a developer who wants to work with the code.
 
 Some attempts to install AutoKey for Wayland using this procedure have revealed that software dependencies across different Linux distributions vary to the extent that they can break the procedure.  If this happens to you, open an [issue](https://github.com/autokey/autokey/issues) here to request support.
 
