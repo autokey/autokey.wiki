@@ -8,9 +8,9 @@ AutoKey examines the XDG_SESSION_TYPE environment variable to determine the envi
 
 ## Installing manually from GitHub
 
-It is possible to install the AutoKey for Wayland code locally and run that code in a Python virtual environment.  This is useful if you are a developer who wants to work with the code, or if you're on a system for which there is no installation package available.
+These instructions guide you through the process of installing the "develo" branch of AutoKey locally and running that code in a Python virtual environment.  This is useful if you want to test the code, or if you are a developer who wants to work with the code.
 
-Some attempts to install AutoKey for Wayland using this procedure have revealed that software dependencies across different Linux distributions vary to the extent that they can break the procedure.  If this happens to you, open an issue here and I'll try to help you troubleshoot the problem.  On the system where this happened to me, I was still able to successfully install AutoKey using the installation packages.
+Some attempts to install AutoKey for Wayland using this procedure have revealed that software dependencies across different Linux distributions vary to the extent that they can break the procedure.  If this happens to you, open an [issue](https://github.com/autokey/autokey/issues) here to request support.
 
 If you already have a "production" instance of AutoKey installed on your system using a distribution package, you do not need to remove it.  The instance you are about to install manually will not interfere with your "production" installation, as long as you don't try to run them both at the same time.  To be safe, you should back up the contents of your current AutoKey configuration directory before you start.  A command like this would do the trick:
 ```
