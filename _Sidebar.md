@@ -39,4 +39,4 @@
     * [Unicode Characters](https://github.com/autokey/autokey/wiki/Unicode-Characters)
     * [X Clipboards](https://github.com/autokey/autokey/wiki/More-than-you-ever-wanted-to-know-about-X-clipboards)
 * Development Testing
-    * [AutoKey "develop" Branch Installation Instructions](https://github.com/autokey/autokey/wiki/AutoKey-%22develop%22-Branch-Code-Installation-Instructions)
+    * [AutoKey "develop" Branch Installation Instructions](https://github.com/autokey/autokey/wiki/AutoKey-%22develop%22-Branch-Installation-Instructions)
