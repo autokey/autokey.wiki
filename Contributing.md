@@ -33,9 +33,11 @@ Before embarking on any major effort, it's a good idea to discuss what you'd lik
 
 ## Contributing code
 
-Autokey is currently undergoing large changes on its `develop` branch. If you are writing code for anything other than small bugfixes, you should base off that branch. It is very far ahead of `master`, and has tidier code.
+Autokey is currently undergoing large changes on its `develop` branch. If you are writing code for anything other than emergency bugfixes, you should base off that branch. It is very far ahead of `master`, and has tidier code.
 
 `develop` is the only branch with a working test framework, which you should do your best to use for code you contribute. Currently test coverage is very low, but that should not be an excuse for making it worse---please include tests for your code. Feel free to ask for help with writing tests in your PR comments.
+
+Please make each PR as atomic as possible, addressing one logical change at a time. This greatly reduces the difficulty of reviewing and managing PRs as well as making them easier to revert if necessary. More complex PRs must be discussed with our developers prior to submission. The best way to reach us is on [Gitter](https://gitter.im/autokey/autokey).
 
 Finally, please read [CONTRIBUTERS.rst](https://github.com/autokey/autokey/blob/develop/CONTRIBUTORS.rst) on that same branch.
 
