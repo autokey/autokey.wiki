@@ -71,7 +71,7 @@ Make any changes you feel are needed in the local files in your clone. Note that
 
 ### Run a clone
 
-Once a clone is on your system, you can run the cloned copy of AutoKey without installing it. See the [Trying out a clone of AutoKey](https://github.com/autokey/autokey/wiki/Running-Tests#trying-out-a-clone-of-autokey) steps on the [Running Tests](https://github.com/autokey/autokey/wiki/Running-Tests) wiki page.
+Once a clone is on your system, you can run the cloned copy of AutoKey without installing it. See the [Trying out a clone of AutoKey](https://github.com/autokey/autokey/wiki/Running-Tests#trying-out-a-clone-of-autokey) steps on the [Testing](https://github.com/autokey/autokey/wiki/Testing) wiki page.
 
 ### Run tests on a clone
 
