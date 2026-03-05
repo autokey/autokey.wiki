@@ -22,6 +22,7 @@
     * [Git Cheat Sheet](https://github.com/autokey/autokey/wiki/Git-Cheat-Sheet)
     * [GitHub Cheat Sheet](https://github.com/autokey/autokey/wiki/GitHub-Cheat-Sheet)
     * [Packaging](https://github.com/autokey/autokey/wiki/Packaging)
+    * [Release Cycle](https://github.com/autokey/autokey/wiki/Release-Cycle)
     * [Testing](https://github.com/autokey/autokey/wiki/Testing)
   * [Features](https://github.com/autokey/autokey/wiki/Features)
     * [Advanced Topics](https://github.com/autokey/autokey/wiki/Advanced-Topics)
