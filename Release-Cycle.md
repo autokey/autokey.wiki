@@ -218,5 +218,5 @@
 
 ## Version conventions
 * **master**: the current release (example: **0.96.0**)
-* **develop**: the NEXT beta that WILL be released (example: **0.96.1-beta.2**)
+* **develop**: the NEXT beta that WILL be released (example: **0.96.0-beta.2**)
 * **beta**: the most recent beta (example: **0.96.0-beta.1**)
