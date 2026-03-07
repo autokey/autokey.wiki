@@ -160,7 +160,7 @@
     git checkout develop
     ```
 11. Do a hard reset while on the **develop** branch to turn the **develop** branch into an identical snapshot of the **master** branch:
-    ```
+    ```bash
     git reset --hard master
     ```
 12. Update the AutoKey version on the **develop** branch for the next release cycle:
@@ -178,7 +178,7 @@
     git checkout beta
     ```
 15. Do a hard reset while on the **beta** branch to turn the **beta** branch into an identical snapshot of the **develop** branch:
-    ```
+    ```bash
     git reset --hard develop
     ```
 16. Push the change from the **beta** branch to the AutoKey repository:
@@ -201,12 +201,12 @@
      ```bash
      git fetch origin
      ```
-  2. Reset the local **develop** branch:
+  3. Reset the local **develop** branch:
      ```bash
      git checkout develop
      git reset --hard origin/develop
      ```
-  3. Reset the local **beta** branch:
+  4. Reset the local **beta** branch:
      ```bash
      git checkout beta
      git reset --hard origin/beta
