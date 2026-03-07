@@ -4,6 +4,7 @@
 * [Development](#development)
 * [Create a beta release](#create-a-beta-release)
 * [Create an AutoKey release](#create-an-autokey-release)
+* [Debrief the team](#debrief-the-team)
 * [Notes](#notes)
 * [Version conventions](#version-conventions)
 
@@ -132,63 +133,84 @@
    ```bash
    git checkout master
    ```
-5. Back up the **master** branch in your **stash** so you can recover if it all goes badly:
+5. Back up the **master** branch so you can recover if it all goes badly:
    ```bash
-   git stash
+   git branch master-backup
    ```
-6. Make the **master** branch be an identical copy of the **beta** branch:
-   * Pick one:
-     * Merge:
-       1. Remove any unsaved work on the **master** branch:
-          ```bash
-          git reset --hard
-          ```
-       2. Merge the **beta** branch into the **master** branch, favoring the **beta** branch for all conflicts:
-          1. Merge the **beta** branch into the **master** branch using the **beta** branch's history (resolving all conflicts in favor of the **beta** branch):
-             ```bash
-             git merge -s theirs beta
-             ```
-          3. Enter your commit message and save when prompted.
-     * Reset:
-       1. Do a hard reset while on the **master** branch to turn the **master** branch into an identical snapshot of the **beta** branch.
-          ```bash
-          git reset --hard beta
-          ```
+6. Do a hard reset while on the **master** branch to turn the **master** branch into an identical snapshot of the **beta** branch: 
+   ```bash
+   git reset --hard beta
+   ```
 7. Update the AutoKey version on the **master** branch:
    1. Use the AutoKey [version conventions](#version-conventions) to update the `CHANGELOG.rst` file on the **master** branch to replace the name of the top section with the name of the next AutoKey release version.
    2. Use the AutoKey [version conventions](#version-conventions) to update the **Version** line in these files on the **master** branch with the next AutoKey release version:
       * `PKG-INFO`
       * `lib/autokey/common.py`
       * `autokey.spec`
-8. Tag the **master** branch (this will cause the AutoKey release to be automatically built and published to the [Python Package Index](https://pypi.org/search/?q=autokey) by a [workflow](https://github.com/autokey/autokey/blob/master/.github/workflows/build.yml)).
-9. Announce the new AutoKey release to our contacts at the various distributions.
-10. Push the changes from the **master** branch to the AutoKey repository:
+8. Tag the **master** branch (this will cause the AutoKey release to be automatically built and published to the [Python Package Index](https://pypi.org/search/?q=autokey) by a [workflow](https://github.com/autokey/autokey/blob/master/.github/workflows/build.yml)). For example:
+   ```bash
+   git tag v0.97.0
+   ```
+9. Push the changes from the **master** branch to the AutoKey repository:
     ```bash
-    git push
+    git push --force origin master --tags
     ```
-11. Announce the **AutoKey release** to our contacts at the various distributions.
-12. Announce the **AutoKey release** to the public.
-13. Change to the **develop** branch:
+10. Change to the **develop** branch:
     ```bash
     git checkout develop
     ```
-14. Do a hard reset while on the **develop** branch to turn the **develop** branch into an identical snapshot of the **master** branch:
+11. Do a hard reset while on the **develop** branch to turn the **develop** branch into an identical snapshot of the **master** branch:
     ```
     git reset --hard master
     ```
-15. Update the AutoKey version on the **develop** branch for the next release cycle:
+12. Update the AutoKey version on the **develop** branch for the next release cycle:
     1. Use the AutoKey [version conventions](#version-conventions) to update the `CHANGELOG.rst` file on the **develop** branch to add a new section for the next AutoKey beta version.
     2. Use the AutoKey [version conventions](#version-conventions) to update the **Version** line in these files on the **develop** branch with the next AutoKey beta version:
        * `PKG-INFO`
        * `lib/autokey/common.py`
        * `autokey.spec`
-16. Push the changes from the **develop** branch to the AutoKey repository:
+13. Push the changes from the **develop** branch to the AutoKey repository:
     ```bash
-    git push
+    git push --force origin develop
     ```
-17. Let the **beta** branch go dormant, ignoring it until the next release cycle.
-18. Announce the end of the development freeze to the developers.
-19. Return to [development](#development) to work on the next release cycle.
+14. Change to the **beta** branch:
+    ```bash
+    git checkout beta
+    ```
+15. Do a hard reset while on the **beta** branch to turn the **beta** branch into an identical snapshot of the **develop** branch:
+    ```
+    git reset --hard develop
+    ```
+16. Push the change from the **beta** branch to the AutoKey repository:
+    ```bash
+    git push --force origin beta
+    ```
+17. Announce the **AutoKey release** to our contacts at the various distributions.
+18. Announce the **AutoKey release** to the public.
+19. Let the **beta** branch go dormant, ignoring it until the next release cycle.
+20. Return to [development](#development) to work on the next release cycle.
+
+## Debrief the team
+1. Announce the end of the development freeze to the developers.
+2. Remind the developers that since the branch history has been wiped to start fresh for the new release cycle, if they have local copies of the repository on their machines, they should not do a `git pull` or it will push the old code back into the remote repository. Instead, they should follow these steps:
+  1. Move any uncommitted work or local-only commits on the **develop** branch to a temporary branch. For example:
+     ```bash
+     git checkout -b my-saved-work
+     ```
+  2. Update the local references:
+     ```bash
+     git fetch origin
+     ```
+  2. Reset the local **develop** branch:
+     ```bash
+     git checkout develop
+     git reset --hard origin/develop
+     ```
+  3. Reset the local **beta** branch:
+     ```bash
+     git checkout beta
+     git reset --hard origin/beta
+     ```
 
 ## Notes
 * The **Arch** beta package auto-installs from the latest beta branch. The maintainer can update the commit it points to.
@@ -196,5 +218,5 @@
 
 ## Version conventions
 * **master**: the current release (example: **0.96.0**)
-* **develop**: the NEXT beta that WILL be released (example: **0.96.1-beta.0**)
-* **beta**: the most recent beta (example: **0.96.0-beta**)
+* **develop**: the NEXT beta that WILL be released (example: **0.96.1-beta.2**)
+* **beta**: the most recent beta (example: **0.96.0-beta.1**)
