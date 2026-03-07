@@ -91,7 +91,7 @@
           git reset --hard master
           ```
        2. Cherry-pick or merge the commits that should be included in the release from the **develop** branch onto the **beta** branch.
-10. Update the AutoKey version on the **beta** branch <mark>(this step is only necessary if you chose the **second** option in step 9)</mark>:
+10. If you chose the **second** option in step 9, update the AutoKey version on the **beta** branch:
     1. Use the AutoKey [version conventions](#version-conventions) to update the `CHANGELOG.rst` file on the **beta** branch to replace the name of the top section with the name of the beta release version.
     2. Use the AutoKey [version conventions](#version-conventions) to update the **Version** line in these files on the **beta** branch with the beta release version:
        * `PKG-INFO`
