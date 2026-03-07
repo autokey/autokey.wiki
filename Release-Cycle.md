@@ -91,7 +91,7 @@
           git reset --hard master
           ```
        2. Cherry-pick or merge the commits that should be included in the release from the **develop** branch onto the **beta** branch.
-10. Update the AutoKey version on the **beta** branch <mark>(this step might not be necessary since it was already done on the **develop** branch before updating the **beta** branch)</mark>:
+10. Update the AutoKey version on the **beta** branch <mark>(this step is only necessary if you chose the **second** option in step 9)</mark>:
     1. Use the AutoKey [version conventions](#version-conventions) to update the `CHANGELOG.rst` file on the **beta** branch to replace the name of the top section with the name of the beta release version.
     2. Use the AutoKey [version conventions](#version-conventions) to update the **Version** line in these files on the **beta** branch with the beta release version:
        * `PKG-INFO`
@@ -99,11 +99,17 @@
        * `autokey.spec`
 11. Tag the **beta** branch (this will cause the beta release to be automatically built by a [workflow](https://github.com/autokey/autokey/blob/master/.github/workflows/build.yml)):
     * Pick one:
-      * If this **is** the first beta for the AutoKey release that you're currently working on, create the tag by using the intended AutoKey release version and the beta version in its name. For example: **v0.97.0-beta.1**
-      * If this **is not** the first beta, create the tag from the highest existing beta tag sequentially incremented by 1. For example: **v0.97.0-beta.2**
+      * If this **is** the first beta for the AutoKey release that you're currently working on, create the tag by using the intended AutoKey release version and the beta version in its name. For example:
+        ```bash
+        git tag v0.97.0-beta.1
+        ```
+      * If this **is not** the first beta, create the tag from the highest existing beta tag sequentially incremented by 1. For example:
+        ```bash
+        git tag v0.97.0-beta.2
+        ```
 12. Push the changes from the **beta** branch to the AutoKey repository:
     ```bash
-    git push
+    git push --force --tags
     ```
 13. Announce the **beta release** to our contacts at the various distributions.
 14. Announce the **beta release** to the public for testing and feedback.
