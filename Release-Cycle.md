@@ -15,7 +15,7 @@
    * **beta** is branched off of **develop** and is for any or all commits from **develop** that will be used in a beta **release**.
 2. All development is done in your **fork**:
    * **Enhancements** or **features** are worked on or created on temporary **feature** branches off of the **develop** branch in your **fork** and are merged into the **develop** branch in the AutoKey repository via pull requests when finished.
-   * **Hotfixes (critical changes)** are done on temporary **hotfix** branches off of the **master** branch in your **fork** and are merged into the **master** branch in the AutoKey repository via pull requests when finished and are then immediately cherry-picked onto the **develop** branch to prevent the **develop** branch from falling behind the **master** branch.
+   * **Hotfixes (critical changes)** are done on temporary **hotfix** branches off of the **master** branch in your **fork** and are merged into the **master** branch in the AutoKey repository via pull requests when finished. Once a hotfix is merged into the **master** branch, that's followed by cherry-picking it onto the **develop** branch to prevent the **develop** branch from falling behind the **master** branch.
 
 ## Development
 1. Create a **fork** of the [AutoKey](https://github.com/autokey/autokey) repository in your [GitHub](https://github.com) account.
@@ -44,12 +44,12 @@
         * Do a pull request to ask the AutoKey project to merge the work from the **temporary hotfix branch** in your **fork** onto the **master** branch in the AutoKey code-base.
         * Do a pull request to ask the AutoKey project to merge the work from the **temporary feature branch** in your **fork** onto the **develop** branch in the AutoKey code-base.
    2. Wait for the pull request to be accepted and merged (this may involve review, testing, feedback, and requests for further changes).
-   3. When the pull request has been merged into the AutoKey code-base, synchronize the **master** or **develop** branch in your **fork** to pull in the merged code.
+   3. When the pull request has been merged into the AutoKey code-base, synchronize the **master** or **develop** branch in your **fork** to pull in the merged code. *Note that if the project has recently performed a release reset, use **Update branch** with the **Discard commits** option on **GitHub** or run `git reset --hard upstream/develop` or `git reset --hard upstream/master` locally to ensure that your fork matches the new, clean history.*
 5. If the merged changes were for a **hotfix**:
    1. Cherry-pick the hotfix from the **master** branch to the **develop** branch.
    2. Use a pull request to ask the AutoKey project to merge the cherry-picked hotfix from your **fork** onto the **develop** branch.
-   2. Wait for the merge to be accepted.
-   3. When the pull request has been merged successfully into the AutoKey code-base, synchronize the **develop** branch in your **fork** to pull in the merged code.
+   3. Wait for the merge to be accepted.
+   4. When the pull request has been merged successfully into the AutoKey code-base, synchronize the **develop** branch in your **fork** to pull in the merged code.*Note that if the project has recently performed a release reset, use **Update branch** with the **Discard commits** option on **GitHub** or run `git reset --hard upstream/develop` locally to ensure that your fork matches the new, clean history.*
 
 ## Create a beta release
 1. Announce a development freeze to the developers.
