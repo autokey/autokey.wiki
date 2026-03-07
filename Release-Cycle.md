@@ -14,7 +14,7 @@
    * **beta** is branched off of **develop** and is for any or all commits from **develop** that will be used in a beta **release**.
 2. All development is done in your **fork**:
    * **Enhancements** or **features** are worked on or created on temporary **feature** branches off of the **develop** branch in your **fork** and are merged into the **develop** branch in the AutoKey repository via pull requests when finished.
-   * **Hotfixes (critical changes)** are done on temporary **hotfix** branches off of the **master** branch in your **fork** and are merged into the **master** branch in the AutoKey repository via pull requests when finished.
+   * **Hotfixes (critical changes)** are done on temporary **hotfix** branches off of the **master** branch in your **fork** and are merged into the **master** branch in the AutoKey repository via pull requests when finished and are then immediately cherry-picked onto the **develop** branch to prevent the **develop** branch from falling behind the **master** branch.
 
 ## Development
 1. Create a **fork** of the [AutoKey](https://github.com/autokey/autokey) repository in your [GitHub](https://github.com) account.
