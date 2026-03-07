@@ -109,7 +109,7 @@
         ```
 12. Push the changes from the **beta** branch to the AutoKey repository:
     ```bash
-    git push --force --tags
+    git push --force origin beta --tags
     ```
 13. Announce the **beta release** to our contacts at the various distributions.
 14. Announce the **beta release** to the public for testing and feedback.
