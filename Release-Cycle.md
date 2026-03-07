@@ -11,7 +11,7 @@
 1. This structure is used for the repository:
    * **master** is deployed as the current **release**.
    * **develop** is branched off of **master** and is for active development.
-   * **beta** is branched off of **master** and is for any or all commits from **develop** that will be used in a beta **release**.
+   * **beta** is branched off of **develop** and is for any or all commits from **develop** that will be used in a beta **release**.
 2. All development is done in your **fork**:
    * **Enhancements** or **features** are worked on or created on temporary **feature** branches off of the **develop** branch in your **fork** and are merged into the **develop** branch in the AutoKey repository via pull requests when finished.
    * **Hotfixes (critical changes)** are done on temporary **hotfix** branches off of the **master** branch in your **fork** and are merged into the **master** branch in the AutoKey repository via pull requests when finished.
