@@ -8,10 +8,13 @@ You can try out the code by cloning it and testing it locally on your machine wi
       * Configure your git user email by replacing John Doe's email address with yours: `git config --global user.email "john.doe@example.com"`
       * Configure your editor as **nano** instead of the default of **vim**: `git config --global core.editor "nano"`
       * Configure your pushes to tracking so that they'll go wherever they're being automatically tracked to go: `git config push.default tracking`
-2. Clone the repository:
-   1. Open a terminal window on your computer in the directory in which you'd like to create the clone's subdirectory.
-   2. Clone the repository with this command: `git clone https://github.com/autokey/autokey.git`
-3. Run the clone:
+2. Back up your AutoKey configuration directory:
+   1. Open a terminal window on your computer.
+   2. Back up your AutoKey configuration directory: `cp -r ~/.config/autokey ~/.config/autokey-backup`
+3. Clone the repository:
+   1. Change to the directory in which you'd like to create the clone's sub-directory.
+   2. Clone the repository: `git clone https://github.com/autokey/autokey.git`
+4. Run the clone:
    * Run the clone manually:
      1. Change to the **autokey** directory that you just created: `cd autokey`
      2. Create a virtual environment directory inside of the **autokey** directory: `python3 -m venv venv`
@@ -24,8 +27,8 @@ You can try out the code by cloning it and testing it locally on your machine wi
      * AutoKey GTK: `cd ~/Desktop/autokey; source venv/bin/activate; cd lib; python3 -m autokey.gtkui`
      * AutoKey Qt: `cd ~/Desktop/autokey; source venv/bin/activate, cd lib; python3 -m autokey.qtui`
 	 * Note that command-line options (like `-c` can be added to the end of any of those AutoKey commands.
-4. When you're finished testing either of those clones, close AutoKey normally.
-5. If you're finished with all of your testing and would like to get rid of the clone, delete the clone's directory. Otherwise, you can keep it and use these steps again for further testing another time.
+5. When you're finished testing either of those clones, close AutoKey normally.
+6. If you're finished with all of your testing and would like to get rid of the clone, delete the clone's directory. Otherwise, you can keep it and use these steps again for further testing another time.
 
 ## Trying out a pull-request
 You can try out a pull-request by fetching the pull-request into a cloned copy of AutoKey:
