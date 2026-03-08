@@ -17,6 +17,8 @@
    * **Enhancements** or **features** are worked on or created on temporary **feature** branches off of the **develop** branch in your **fork** and are merged into the **develop** branch in the AutoKey repository via pull requests when finished.
    * **Hotfixes (critical changes)** are done on temporary **hotfix** branches off of the **master** branch in your **fork** and are merged into the **master** branch in the AutoKey repository via pull requests when finished. Once a hotfix is merged into the **master** branch, that's followed by cherry-picking it onto the **develop** branch to prevent the **develop** branch from falling behind the **master** branch.
 
+<img width="382" height="321" alt="release_cycle" src="https://github.com/user-attachments/assets/f3ce724f-50f2-47fb-b953-682b588e98cc" />
+
 ## Development
 1. Create a **fork** of the [AutoKey](https://github.com/autokey/autokey) repository in your [GitHub](https://github.com) account.
 2. Configure the **fork** so that whenever a pull request from a new branch in your **fork** is merged, GitHub will automatically delete that new branch from your **fork**:
