@@ -1,4 +1,4 @@
-## Trying out a clone of AutoKey
+## Trying out a clone of the current release of AutoKey
 You can try out the code by cloning it and testing it locally on your machine without having to install it. This is a great way to help the developers when they've created new features or fixed issues and would like feedback from users. It's also a great way to test out your own code if you'd like to do some AutoKey developing of your own.
 
 1. Prepare your system before cloning:
