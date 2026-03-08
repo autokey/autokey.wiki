@@ -21,7 +21,7 @@
 
 ## Development
 1. Create a **fork** of the [AutoKey](https://github.com/autokey/autokey) repository in your [GitHub](https://github.com) account.
-2. Configure the **fork** so that whenever a pull request from a new branch in your **fork** is merged, GitHub will automatically delete that new branch from your **fork**:
+2. Configure the **fork** so that whenever a pull request from a new branch in your **fork** is merged, [GitHub will automatically delete that new branch](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-the-automatic-deletion-of-branches) from your **fork**:
    1. Open the settings in your **fork**.
    2. Scroll down to the **Pull Requests** section.
    3. Check the **"Automatically delete head branches"** box.
