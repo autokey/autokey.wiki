@@ -1,12 +1,3 @@
-## Running unit tests
-
-The unit test suite has two additional requirements:
-
-*  [Pytest](https://github.com/pytest-dev/pytest) - [PyPi](https://pypi.org/project/pytest/)
-*  [PyHamcrest](https://github.com/hamcrest/PyHamcrest/) - [PyPi](https://pypi.org/project/PyHamcrest/)
-
-Running the test suite is integrated into `setup.py`. The tests can be run on the command-line by executing `python3 setup.py test` from the repository root directory.
-
 ## Trying out a clone of AutoKey
 You can try out the code by cloning it and testing it locally on your machine without having to install it. This is a great way to help the developers when they've created new features or fixed issues and would like feedback from users. It's also a great way to test out your own code if you'd like to do some AutoKey developing of your own.
 
@@ -67,3 +58,14 @@ You can try out a pull-request by fetching the pull-request into a cloned copy o
    python3 -m autokey.qtui -cl
    ```
    Note that if you want to test out building AutoKey, you'd want to add the `sudo apt-get install build-essential` command in along with the other installations.
+
+## Unit tests
+The unit test suite has two requirements:
+*  Pytest:
+   * [Pytest on GitHub](https://github.com/pytest-dev/pytest)
+   * [Pytest on PyPI](https://pypi.org/project/pytest/)
+*  PyHamcrest:
+   * [PyHamcrest on GitHub](https://github.com/hamcrest/PyHamcrest/)
+   * [PyHamcrest on PyPI](https://pypi.org/project/PyHamcrest/)
+
+Running the test suite is integrated into `setup.py`. The tests can be run on the command-line by running `python3 setup.py test` or `setup.py test` from the repository's root directory.
