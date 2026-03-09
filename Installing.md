@@ -81,46 +81,38 @@ Errors with QT plugins may be solved by updating the QT plugin path. `export QT_
 
 ## Gentoo Linux
 
-This section is incomplete. Gentoo users are encouraged to update it.
+2026-03-09: There's now an ebuild for Autokey in the [GURU community repository](https://wiki.gentoo.org/wiki/Project:GURU).
 
-2024-01-05: Update for GTK, AutoKey 0.96 (can't say much about dependencies for QT, but the last 5 will be needed, too, probably).
+First, add the GURU repository to your system:
+```bash
+# Install eselect-repository, for easily managing repositories/overlays:
+emerge --ask --verbose app-eselect/eselect-repository
 
-Going for a **venv** installation as it seems:
-* easier to maintain long-term
-* less likely to cause issues in the Python profile for the user if, for example, Gentoo's Python version changes
-* avoid bugs in new Python versions (like https://github.com/autokey/autokey/issues/916)
-* easier to create a new **venv** if needed
+# Activate the GURU repository/overlay:
+eselect repository enable guru
 
-1) Dependencies. Create a set in `/etc/portage/sets/autokey-gtk.set`:
-   ```
-   dev-cpp/gtksourceviewmm # for x11-libs/gtksourceview < 4
-   dev-libs/dbus-glib
-   dev-libs/gobject-introspection
-   dev-libs/libappindicator
-   gnome-extra/zenity
-   dev-python/dbus-python
-   dev-python/pip
-   media-gfx/imagemagick
-   x11-misc/xautomation
-   x11-misc/wmctrl
-   dev-python/virtualenv
-   ```
-   `pyinotify` and `python-xlib` should be installed by AutoKey automatically in **venv**. 
+# Sync the GURU repository/overlay:
+emaint sync --repo guru
+```
 
-2) Install/update the above set:
-   ```
-   emerge --ask @autokey-gtk.set
-   ```
-3) Run as user:
-   ```
-   path_venv="/this/is/the/path/to/your/venv" # for example, ~/autokey
-   python -m venv "${path_venv}"
-   virtualenv "${path_venv}" --system-site-packages
-   . "${path_venv}/bin/activate"
-   pip install autokey
-   cd "${path_venv}/bin"
-   ./autokey-gtk
-   ```
+Packages in GURU are always `~arch`-ed. So next we need to add an accept keyword rule:
+```bash
+echo 'x11-apps/autokey ~amd64' > /etc/portage/package.accept_keywords/autokey
+```
+
+Autokey is available with either a GTK or a qt5 UI. Chose your poison:
+```bash
+echo 'x11-apps/autokey gtk' > /etc/portage/package.use/autokey
+
+# OR
+
+echo 'x11-apps/autokey qt5' > /etc/portage/package.use/autokey
+```
+
+Finally, install the package:
+```bash
+emerge --ask --verbose x11-apps/autokey
+```
 
 # `pip` Installation
 
