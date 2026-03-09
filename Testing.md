@@ -1,9 +1,25 @@
 ***
 ## Table of Contents
+* [Suggested AutoKey features to try out](#suggested-autokey-features-to-try-out)
 * [Trying out a clone of the current release](#trying-out-a-clone-of-the-current-release)
 * [Trying out a clone of a pull request](#trying-out-a-clone-of-a-pull-request)
 * [Unit tests](#unit-tests)
 ***
+
+## Suggested AutoKey features to try out
+The following list contains some basic features to try out in AutoKey when there's a call for testing or when there's a new beta or full release:
+1. Run `autokey-gtk` in verbose mode.
+2. Do these tests in any order, adding in some of your own customized tests if you like:
+   * Check the terminal window for traceback errors.
+   * Use all of AutoKey's menu entries.
+   * Go into all of AutoKey's settings to make sure they're accessible and work and that the version is correctly listed.
+   * Run all of AutoKey's default phrases and scripts  from the "play" button in the AutoKey interface.
+   * Run all of AutoKey's default phrases and scripts  from a hotkey.
+   * Run all of AutoKey's default phrases and scripts  from an abbreviation.
+   * Change each of the settings on a phrase and try each of them out.
+   * Create and try out a new phrase.
+   * Create and try out a new script.
+3. Repeat steps 1 and 2 with `autokey-qt`.
 
 ## Trying out a clone of the current release
 You can try out the code by cloning it and testing it locally on your machine without having to install it. This is a great way to help the developers when they've created new features or fixed issues and would like feedback from users. It's also a great way to test out your own code if you'd like to do some AutoKey developing of your own.
