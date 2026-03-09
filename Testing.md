@@ -1,4 +1,4 @@
-## Trying out a clone of the current release of AutoKey
+## Trying out a clone of the current release
 You can try out the code by cloning it and testing it locally on your machine without having to install it. This is a great way to help the developers when they've created new features or fixed issues and would like feedback from users. It's also a great way to test out your own code if you'd like to do some AutoKey developing of your own.
 
 1. Prepare your system before cloning:
@@ -30,7 +30,7 @@ You can try out the code by cloning it and testing it locally on your machine wi
 5. When you're finished testing either of those clones, close AutoKey normally.
 6. If you're finished with all of your testing and would like to get rid of the clone, delete the clone's directory. Otherwise, you can keep it and use these steps again for further testing another time.
 
-## Trying out a pull-request
+## Trying out a clone of a pull-request
 You can try out a pull-request by fetching the pull-request into a cloned copy of AutoKey:
 
 1. Create a virtual machine with an **Ubuntu live CD** in it.
