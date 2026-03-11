@@ -14,9 +14,10 @@
    * **develop** is branched off of **master** and is for active development.
    * **beta** is branched off of **develop** and is for any or all commits from **develop** that will be used in a beta **release**.
 2. All development is done in your **fork**:
-   * An **enhancement** is worked on or created on a temporary branch off of the **develop** branch in your **fork** and is merged into the **develop** branch in the AutoKey repository via a pull request when finished.
-   * A **feature** is worked on or created on a temporary branch off of the **develop** branch in your **fork** and is merged into the **develop** branch in the AutoKey repository via a pull request when finished.
-   * A **hotfix (critical change)** is worked on or created on temporary branch off of the **master** branch in your **fork** and is merged into the **master** branch in the AutoKey repository via a pull request when finished. Once the hotfix is merged into the **master** branch, that's followed by cherry-picking it onto the **develop** branch to prevent the **develop** branch from falling behind the **master** branch.
+   * An **enhancement** is worked on or created on a temporary branch off of the **develop** branch in your **fork** and if it's accepted by the AutoKey project, is merged into the **develop** branch in the AutoKey repository via a pull request when finished.
+   * A **feature** is worked on or created on a temporary branch off of the **develop** branch in your **fork** and if it's accepted by the AutoKey project, is merged into the **develop** branch in the AutoKey repository via a pull request when finished.
+   * A **hotfix (critical change)** is worked on or created on temporary branch off of the **master** branch in your **fork** and if it's accepted by the AutoKey project, is merged into the **master** branch in the AutoKey repository via a pull request when finished. Once the hotfix is merged into the **master** branch, that's followed by cherry-picking it onto the **develop** branch to prevent the **develop** branch from falling behind the **master** branch.
+   * **Note:** Before investing a substantial amount of time and effort into contributing code or documentation to the project, it would be a good idea to discuss it with the AutoKey team first in an AutoKey [Discussion](https://github.com/autokey/autokey/discussions) or on AutoKey's [Gitter](https://github.com/autokey/autokey/wiki/Gitter) channel to get feedback from other developers and see if your contribution is likely to be accepted.
 
 <img width="382" height="321" alt="release_cycle" src="https://github.com/user-attachments/assets/f3ce724f-50f2-47fb-b953-682b588e98cc" />
 
