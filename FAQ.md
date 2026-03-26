@@ -3,6 +3,7 @@
   * [Can I use AutoKey on Wayland?](#can-i-use-autokey-on-wayland)
   * [Can I use Caps Lock in Autokey?](#can-i-use-caps-lock-in-autokey)
   * [Does AutoKey work with scripts that were written with the popular Windows AutoHotKey application?](#does-autokey-work-with-scripts-that-were-written-with-the-popular-windows-autohotkey-application)
+  * [How can I back up or restore AutoKey?](#how-can-i-back-up-autokey)
   * [How can I show the main AutoKey window?](#how-can-i-show-the-main-autokey-window)
     * [How can I show the main AutoKey window programmatically?](#how-can-i-show-the-main-autokey-window-programmatically)
   * [Is AutoKey available on Microsoft Windows?](#is-autokey-available-on-microsoft-windows)
@@ -43,6 +44,11 @@ Caps lock key is really out of AutoKey's scope, so you will need to use other ut
 
 ### Does AutoKey work with scripts that were written with the popular Windows AutoHotKey application?
 No. AutoKey's built-in Python scripting is arguably much more powerful than the AutoHotKey language and makes it possible to do many of the things that AutoHotKey scripts can do in Windows in addition to some things AutoHotKey doesn't support.
+
+### How can I back up or restore AutoKey?
+Your personal customizations of AutoKey, including phrases and scripts, are stored in AutoKey's configuration directory. Any time you intend to make major changes or try out a downloaded copy of AutoKey, you'll want to protect your current AutoKey configuration by backing it up so that you can restore it later if needed:
+* Back up the AutoKey configuration directory: `cp -r ~/.config/autokey ~/.config/autokey-backup`
+* Restore the AutoKey configuration directory from your backup: `cp -r ~/.config/autokey-backup ~/.config/autokey`
 
 ### How can I show the main AutoKey window?
 You can click on the tray icon to show the main window. If you disabled the tray icon:
