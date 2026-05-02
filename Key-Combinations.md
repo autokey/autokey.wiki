@@ -3,6 +3,7 @@ Keys and key combinations can be pressed for you automatically by AutoKey in a v
 ***
 
 ## Table of Contents
+* [Effects of keyboard layouts on key behavior](#effects-of-keyboard-layouts-on-key-behavior)
 * [Key combinations in phrases](#key-combinations-in-phrases)
 * [Key combinations in scripts](#key-combinations-in-scripts)
 	* [The keyboard.send_key() method](#the-keyboardsend_key-method)
@@ -13,6 +14,9 @@ Keys and key combinations can be pressed for you automatically by AutoKey in a v
 * [See also](#see-also)
 
 ***
+
+## Effects of keyboard layouts on key behavior
+Since keyboard layouts vary to suit various languages and since each can offer a variety of specialized characters, it's possible that those differences can cause the keys to behave in unexpected ways when using AutoKey and may require the use of custom work-arounds like choosing other keys, using different layouts, using different hardware, or finding creative ways to script the desired behavior.
 
 ## Key combinations in phrases:
 
