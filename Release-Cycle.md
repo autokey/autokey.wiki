@@ -9,25 +9,21 @@
 * [Version conventions](#version-conventions)
 
 ## Summary
-1. This structure is used for the repository:
-   * **master** is deployed as the current **release**.
-   * **develop** is branched off of **master** and is for active development.
-   * **beta** is branched off of **develop** and is for any or all commits from **develop** that will be used in a beta **release**.
-2. All development is done in your **fork**:
-   * An **enhancement** is worked on or created on a temporary branch off of the **develop** branch in your **fork** and if it's accepted by the AutoKey project, is merged into the **develop** branch in the AutoKey repository via a pull request when finished.
-   * A **feature** is worked on or created on a temporary branch off of the **develop** branch in your **fork** and if it's accepted by the AutoKey project, is merged into the **develop** branch in the AutoKey repository via a pull request when finished.
-   * A **hotfix (critical change)** is worked on or created on temporary branch off of the **master** branch in your **fork** and if it's accepted by the AutoKey project, is merged into the **master** branch in the AutoKey repository via a pull request when finished. Once the hotfix is merged into the **master** branch, that's followed by cherry-picking it onto the **develop** branch to prevent the **develop** branch from falling behind the **master** branch.
-   * **Note:** Before investing a substantial amount of time and effort into contributing code or documentation to the project, it would be a good idea to discuss it with the AutoKey team first in an AutoKey [Discussion](https://github.com/autokey/autokey/discussions) or on AutoKey's [Gitter](https://github.com/autokey/autokey/wiki/Gitter) channel to get feedback from other developers and see if your contribution is likely to be accepted.
+* This structure is used for the repository:
+  * **master** is deployed as the current **release**.
+  * **develop** is branched off of **master** and is for active development.
+  * **beta** is branched off of **develop** and is for any or all commits from **develop** that will be used in a beta **release**.
+* All development is done in your **fork**:
+  * An **enhancement** is worked on or created on a temporary branch off of the **develop** branch in your **fork** and if it's accepted by the AutoKey project, is merged into the **develop** branch in the AutoKey repository via a pull request when finished.
+  * A **feature** is worked on or created on a temporary branch off of the **develop** branch in your **fork** and if it's accepted by the AutoKey project, is merged into the **develop** branch in the AutoKey repository via a pull request when finished.
+  * A **hotfix (critical change)** is worked on or created on temporary branch off of the **master** branch in your **fork** and if it's accepted by the AutoKey project, is merged into the **master** branch in the AutoKey repository via a pull request when finished. Once the hotfix is merged into the **master** branch, that's followed by cherry-picking it onto the **develop** branch to prevent the **develop** branch from falling behind the **master** branch.
+  * **Note:** Before investing a substantial amount of time and effort into contributing code or documentation to the project, it would be a good idea to discuss it with the AutoKey team first in an AutoKey [Discussion](https://github.com/autokey/autokey/discussions) or on AutoKey's [Gitter](https://github.com/autokey/autokey/wiki/Gitter) channel to get feedback from other developers and see if your contribution is likely to be accepted.
 
 <img width="382" height="321" alt="release_cycle" src="https://github.com/user-attachments/assets/f3ce724f-50f2-47fb-b953-682b588e98cc" />
 
 ## Development
 1. Create a **fork** of the [AutoKey](https://github.com/autokey/autokey) repository in your [GitHub](https://github.com) account.
-2. Configure the **fork** so that whenever a pull request from a new branch in your **fork** is merged, [GitHub will automatically delete that new branch](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-the-automatic-deletion-of-branches) from your **fork**:
-   1. Open the settings in your **fork**.
-   2. Scroll down to the **Pull Requests** section.
-   3. Check the **"Automatically delete head branches"** box.
-3. Do your work on the code in the **fork**:
+2. Do your work on the code in the **fork**:
    * Regularly keep an eye on the branches in your **fork** and synchronize them if they fall behind the ones in the AutoKey project.
    * Pick one:
      * To create a new **hotfix (critical change)**:
@@ -42,14 +38,14 @@
        1. Create a **temporary feature branch** off of the **develop** branch in your **fork**.
        2. Work on the code in the **temporary feature branch**.
        3. Commit your work to your **temporary feature branch**.
-4. Offer your work to the project:
+3. Offer your work to the project:
    1. Do a pull request:
       * Pick one:
         * Do a pull request to ask the AutoKey project to merge the work from the **temporary hotfix branch** in your **fork** onto the **master** branch in the AutoKey code-base.
         * Do a pull request to ask the AutoKey project to merge the work from the **temporary feature branch** in your **fork** onto the **develop** branch in the AutoKey code-base.
    2. Wait for the pull request to be accepted and merged (this may involve review, testing, feedback, and requests for further changes).
    3. When the pull request has been merged into the AutoKey code-base, synchronize the **master** or **develop** branch in your **fork** to pull in the merged code. *Note that if the project has recently performed a release reset, use **Update branch** with the **Discard commits** option on **GitHub** or run `git reset --hard upstream/develop` or `git reset --hard upstream/master` locally to ensure that your fork matches the new, clean history.*
-5. If the merged changes were for a **hotfix**:
+4. If the merged changes were for a **hotfix**:
    1. Cherry-pick the hotfix from the **master** branch to the **develop** branch.
    2. Use a pull request to ask the AutoKey project to merge the cherry-picked hotfix from your **fork** onto the **develop** branch.
    3. Wait for the merge to be accepted.
