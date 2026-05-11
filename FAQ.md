@@ -68,7 +68,7 @@ dbus-send --session --type=method_call --dest="org.autokey.Service" "/AppService
 ```
 
 ### Is AutoKey available on Microsoft Windows?
-No. There are similar alternatives on Windows, like [PhraseExpress](http://www.phraseexpress.com/) and [AutoHotKey](http://www.autohotkey.com/). For an alternative that both uses Python and is free on Github, there's [Pywinauto](https://github.com/pywinauto/pywinauto).
+No. There are similar alternatives on Windows, like [PhraseExpress](http://www.phraseexpress.com/) and [AutoHotKey](http://www.autohotkey.com/). For an alternative that both uses Python and is free on Github, there's [Pywinauto](https://github.com/pywinauto/pywinauto). Another possibility could be the cross-platform [CrossMacro](https://github.com/alper-han/CrossMacro) program for Linux, Mac, and Windows.
 
 ### What are the dependency packages for AutoKey?
 An overview of the dependencies can be found in the [Dependencies](https://github.com/autokey/autokey/wiki/Installing#Dependencies) section of the [Installing](https://github.com/autokey/autokey/wiki/Installing) page.
