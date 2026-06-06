@@ -87,3 +87,34 @@
       # Exit without continuing the script:
       exit()
   ```
+
+## Type a string in a fixed Keyboard Layout (locale, language):
+- **Author**: [Alexey Korepov (MurzNN)](https://github.com/MurzNN/)
+- **Purpose** Types a string in a fixed, pre-configured keyboard layout. Very useful for users with multiple keyboard layouts - you don't need to switch the layout to the correct one, the string will be typed in the required layout automatically.
+- **Note** The example is for KDE 6, but you can get the idea and customize this script for your favorite desktop environment.
+```python
+###############################################################
+# Script to paste a string in a fixed keyboard layout.
+###############################################################
+import subprocess
+
+# Your string to type.
+string = "Hello world!\n"
+
+# The layout ID.
+# You can check the ID of the current layout with the command:
+# qdbus6 org.kde.keyboard /Layouts getLayout
+layout_id = 0
+
+# Command to switch the layout using KDE DBUS.
+subprocess.run(["qdbus6", "org.kde.keyboard", "/Layouts", "setLayout", str(layout_id)])
+# For GNOME, you can use a similar command:
+# gsettings get org.gnome.desktop.input-sources mru-sources
+# And something similar should be available for other desktop environments.
+
+# Add a tiny pause to let the operating system register the layout change.
+time.sleep(0.1)
+
+# Type the string.
+keyboard.send_keys(string)
+```
