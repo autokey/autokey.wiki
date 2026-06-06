@@ -89,33 +89,49 @@
       exit()
   ```
 
-## Type a string in a fixed Keyboard Layout (locale, language):
+## Type a string in a fixed pre-defined Keyboard Layout (locale, language):
 - **Author**: [Alexey Korepov (MurzNN)](https://github.com/MurzNN/)
 - **Purpose** Types a string in a fixed, pre-configured keyboard layout. Very useful for users with multiple keyboard layouts - you don't need to switch the layout to the correct one, the string will be typed in the required layout automatically.
 - **Note** The example is for KDE 6, but you can get the idea and customize this script for your favorite desktop environment.
 ```python
 ###############################################################
-# Script to paste a string in a fixed keyboard layout.
+# Script to type a string in a pre-defined keyboard layout.
+###############################################################
+# Save it with name: typeInLayout
+# Usage in a Phrase:
+# ```
+# <script name=typeInLayout args="Hello world!">
+# ```
 ###############################################################
 import subprocess
 
-# Your string to type.
-string = "Hello world!\n"
+# Getting the string to type from the macro argument.
+string = engine.get_macro_arguments()[0]
 
-# The layout ID.
+# The layout ID to switch to.
 # You can check the ID of the current layout with the command:
 # qdbus6 org.kde.keyboard /Layouts getLayout
 layout_id = 0
 
-# Command to switch the layout using KDE DBUS.
-subprocess.run(["qdbus6", "org.kde.keyboard", "/Layouts", "setLayout", str(layout_id)])
-# For GNOME, you can use a similar command:
-# gsettings get org.gnome.desktop.input-sources mru-sources
-# And something similar should be available for other desktop environments.
+# Save current layout id.
+orig_layout = subprocess.run(
+	["qdbus6", "org.kde.keyboard", "/Layouts", "getLayout"],
+	capture_output=True,
+	text=True,
+	check=True,
+).stdout.strip()
 
-# Add a tiny pause to let the operating system register the layout change.
-time.sleep(0.1)
+# Switch only if different.
+if orig_layout != str(layout_id):
+	subprocess.run(["qdbus6", "org.kde.keyboard", "/Layouts", "setLayout", str(layout_id)])
+	# Add a tiny pause to let the operating system register the layout change.
+	time.sleep(0.1)
 
 # Type the string.
 keyboard.send_keys(string)
+
+# Restore the original layout only if we changed it.
+if orig_layout != str(layout_id):
+	time.sleep(0.1)
+	subprocess.run(["qdbus6", "org.kde.keyboard", "/Layouts", "setLayout", orig_layout])
 ```
