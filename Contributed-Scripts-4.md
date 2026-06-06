@@ -2,7 +2,7 @@
 * [Create a phrase from a script](#create-a-phrase-from-a-script)
 * [Create one or more phrases from a CSV file](#create-one-or-more-phrases-from-a-CSV-file)
 * [Create one or more phrases from a text file](#create-one-or-more-phrases-from-a-text-file)
-* [Type a string in a fixed Keyboard Layout \(locale, language\)](#Type-a-string-in-a-fixed-Keyboard-Layout-\(locale,-language\))
+* [Type a string in a fixed Keyboard Layout \(locale, language\)](#type-a-string-in-a-fixed-keyboard-layout-locale-language)
 
 ## Create a phrase from a script:
 - **Author**: Elliria
