@@ -96,6 +96,7 @@
 * [Create a phrase from a script](https://github.com/autokey/autokey/wiki/Contributed-Scripts-4#create-a-phrase-from-a-script)
 * [Create one or more phrases from a CSV file](https://github.com/autokey/autokey/wiki/Contributed-Scripts-4#create-one-or-more-phrases-from-a-csv-file)
 * [Create one or more phrases from a text file](https://github.com/autokey/autokey/wiki/Contributed-Scripts-4#create-one-or-more-phrases-from-a-text-file)
+* [Type a string in a fixed Keyboard Layout \(locale, language\)](https://github.com/autokey/autokey/wiki/Contributed-Scripts-4#type-a-string-in-a-fixed-keyboard-layout-locale-language)
 
 ## Contents of Mouse Control
   * [Before you begin](https://github.com/autokey/autokey/wiki/Mouse-Control#before-you-begin)
