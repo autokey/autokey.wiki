@@ -31,7 +31,7 @@
 * [Run a Bash command from an AutoKey script](#run-a-bash-command-from-an-autokey-script)
 * [Run a Bash script from an AutoKey script](#run-a-bash-script-from-an-autokey-script)
 * [Run an AutoKey phrase from an AutoKey script](#run-an-autokey-phrase-from-an-autokey-script)
-* [Run an AutoKey script from another AutoKey script](#run-an-autokey-script-from-another-autokey-script)
+* [Run an AutoKey script from an AutoKey script](#run-an-autokey-script-from-an-autokey-script)
 * [Recipe Builder for Minecraft and Extended Crafting if using The Kabbalah Block Mod](#recipe-builder-for-minecraft-and-extended-crafting-if-using-the-kabbalah-block-mod)
 * [Dynamically create a toggled HTML details block](#dynamically-create-a-toggled-html-details-block)
 * [Programmatically toggle AutoKey service](#programmatically-toggle-autokey-service)
@@ -1462,7 +1462,7 @@ The AutoKey [system.exec_command()](https://autokey.github.io/api/system.html#au
 
 
 
-## Run an AutoKey script from another AutoKey script
+## Run an AutoKey script from an AutoKey script
 
 **Author**: Elliria
 
