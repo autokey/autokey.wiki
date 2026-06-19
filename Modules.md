@@ -266,7 +266,7 @@ mymodule.testing2()
 This displays three dialogs, one after another, when the AutoKey script is run. Two were initiated by the AutoKey script and one was initiated by the Python module using the injector.
 
 ## Modules - Python tips
-* Controlling whether tho-level code is run or not on import:
+* Controlling whether top-level code is run or not on import:
   * When you import a module, any top-level code (everything not nailed down inside of a class or function) is executed immediately on import. It's a feature that's there for convenience and power. If you don't want it to happen, however, you can prevent it by putting the top-level code (or even all of the code) into the `if __name__ =="'__main__":` conditional statement so that the top-level code will only be run if the module is executed directly, but not if it's imported by another file.
   * Python has a few variables that it assigns values to and `__name__` is one of them.
     * If the script is run directly, Python assigns the value of `__name__` to `__main__`, causing the conditional statement to evaluate to **True** and run the top-level code.
