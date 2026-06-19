@@ -10,6 +10,7 @@
   * [Modules - external](#modules---external)
     * [Example 1 - external module](#example-1---external-module)
     * [Example 2 - external module using the API injector](#example-2---external-module-using-the-api-injector)
+  * [Modules - Python tips](#modules---python-tips)
   * [Modules - see also](#see-also)
 
 ## Modules - about
@@ -263,6 +264,19 @@ mymodule.testing2()
 ```
 
 This displays three dialogs, one after another, when the AutoKey script is run. Two were initiated by the AutoKey script and one was initiated by the Python module using the injector.
+
+## Modules - Python tips
+* Controlling whether tho-level code is run or not on import:
+  * When you import a module, any top-level code (everything not nailed down inside of a class or function) is executed immediately on import. It's a feature that's there for convenience and power. If you don't want it to happen, however, you can prevent it by putting the top-level code (or even all of the code) into the `if __name__ =="'__main__":` conditional statement so that the top-level code will only be run if the module is executed directly, but not if it's imported by another file.
+  * Python has a few variables that it assigns values to and `__name__` is one of them.
+    * If the script is run directly, Python assigns the value of `__name__` to `__main__`, causing the conditional statement to evaluate to **True** and run the top-level code.
+    * If the script is imported, Python assigns the value of `__name__` to **the imported script's name**, causing the conditional statement to evaluate to **False** and prevent the top-level code from running.
+  * For example:
+    ```python
+    if __name__ == '__main__':
+    	print("You'll see this when this file is run directly.")
+    print("You'll see this when this file is run directly or imported.")
+    ```
 
 ## See also
 * See also [this AutoKey discussion](https://github.com/autokey/autokey/issues/248) about injecting API functions into user modules.
