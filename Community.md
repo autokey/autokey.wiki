@@ -5,5 +5,6 @@ The current list of platforms can always be found here:
 * [[Discussions]]
 * [[Gitter]]
 * [[Google Groups]]
+* [[IRC]]
 * [[Reddit]]
 * [[StackExchange]]
