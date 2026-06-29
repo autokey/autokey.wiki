@@ -14,6 +14,7 @@
     * [Discord](https://github.com/autokey/autokey/wiki/Discord)
     * [Gitter](https://github.com/autokey/autokey/wiki/Gitter)
     * [Google Groups](https://github.com/autokey/autokey/wiki/Google-Groups)
+    * [IRC](https://github.com/autokey/autokey/wiki/IRC)
     * [Reddit](https://github.com/autokey/autokey/wiki/Reddit)
     * [Stack Exchange](https://github.com/autokey/autokey/wiki/StackExchange)
   * Development
