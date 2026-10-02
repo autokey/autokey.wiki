@@ -1,4 +1,4 @@
-# # Projects Using AutoKey (under development)
+# Projects Using AutoKey (under development)
 
 This page features projects that use AutoKey.
 
