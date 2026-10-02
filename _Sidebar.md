@@ -17,7 +17,8 @@
     * [IRC](https://github.com/autokey/autokey/wiki/IRC)
     * [Reddit](https://github.com/autokey/autokey/wiki/Reddit)
     * [Stack Exchange](https://github.com/autokey/autokey/wiki/StackExchange)
-  * Development
+    * [Projects](https://github.com/autokey/autokey/wiki/Projects)
+    * Development
     * [Availability In Linux](https://github.com/autokey/autokey/wiki/Current-Linux-distributions-shipping-AutoKey)
     * [Contributing](https://github.com/autokey/autokey/wiki/Contributing)
     * [Git Cheat Sheet](https://github.com/autokey/autokey/wiki/Git-Cheat-Sheet)
