@@ -26,7 +26,7 @@
     * [Packaging](https://github.com/autokey/autokey/wiki/Packaging)
     * [Release Cycle](https://github.com/autokey/autokey/wiki/Release-Cycle)
     * [Testing](https://github.com/autokey/autokey/wiki/Testing)
-    * [AutoKey "develop" Branch Installation Instructions](https://github.com/autokey/autokey/wiki/AutoKey-develop-Branch-Installation-Instructions)
+    * ["develop" Branch Installation Instructions](https://github.com/autokey/autokey/wiki/AutoKey-develop-Branch-Installation-Instructions)
   * [Features](https://github.com/autokey/autokey/wiki/Features)
     * [Advanced Topics](https://github.com/autokey/autokey/wiki/Advanced-Topics)
     * [API](https://github.com/autokey/autokey/wiki/API-Examples)
