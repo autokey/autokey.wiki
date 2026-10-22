@@ -1,5 +1,6 @@
 * [Home](https://github.com/autokey/autokey/wiki)
     * [About](https://github.com/autokey/autokey/wiki/About)
+    * [Availability In Linux](https://github.com/autokey/autokey/wiki/Current-Linux-distributions-shipping-AutoKey)
     * [Beginners' Guide](https://github.com/autokey/autokey/wiki/Beginners-Guide)
     * [Documentation](https://github.com/autokey/autokey/wiki/Documentation)
     * [FAQ](https://github.com/autokey/autokey/wiki/FAQ)
@@ -18,14 +19,14 @@
     * [Reddit](https://github.com/autokey/autokey/wiki/Reddit)
     * [Stack Exchange](https://github.com/autokey/autokey/wiki/StackExchange)
     * [Projects](https://github.com/autokey/autokey/wiki/Projects)
-    * Development
-    * [Availability In Linux](https://github.com/autokey/autokey/wiki/Current-Linux-distributions-shipping-AutoKey)
+  * Development
     * [Contributing](https://github.com/autokey/autokey/wiki/Contributing)
     * [Git Cheat Sheet](https://github.com/autokey/autokey/wiki/Git-Cheat-Sheet)
     * [GitHub Cheat Sheet](https://github.com/autokey/autokey/wiki/GitHub-Cheat-Sheet)
     * [Packaging](https://github.com/autokey/autokey/wiki/Packaging)
     * [Release Cycle](https://github.com/autokey/autokey/wiki/Release-Cycle)
     * [Testing](https://github.com/autokey/autokey/wiki/Testing)
+    * [AutoKey "develop" Branch Installation Instructions](https://github.com/autokey/autokey/wiki/AutoKey-develop-Branch-Installation-Instructions)
   * [Features](https://github.com/autokey/autokey/wiki/Features)
     * [Advanced Topics](https://github.com/autokey/autokey/wiki/Advanced-Topics)
     * [API](https://github.com/autokey/autokey/wiki/API-Examples)
@@ -41,5 +42,3 @@
     * [Special Keys](https://github.com/autokey/autokey/wiki/Special-Keys)
     * [Unicode Characters](https://github.com/autokey/autokey/wiki/Unicode-Characters)
     * [X Clipboards](https://github.com/autokey/autokey/wiki/More-than-you-ever-wanted-to-know-about-X-clipboards)
-* Development Testing
-    * [AutoKey "develop" Branch Installation Instructions](https://github.com/autokey/autokey/wiki/AutoKey-develop-Branch-Installation-Instructions)
