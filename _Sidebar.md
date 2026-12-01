@@ -6,6 +6,7 @@
     * [FAQ](https://github.com/autokey/autokey/wiki/FAQ)
   * Administration
     * [Installing](https://github.com/autokey/autokey/wiki/Installing)
+    * [Wayland Setup and Permissions](https://github.com/autokey/autokey/wiki/Wayland-Setup-and-Permissions)
     * [Known Limitations](https://github.com/autokey/autokey/wiki/Known-limitations)
     * [Script Debugging](https://github.com/autokey/autokey/wiki/Script-Debugging)
     * [Troubleshooting](https://github.com/autokey/autokey/wiki/Troubleshooting)
