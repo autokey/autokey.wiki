@@ -14,7 +14,7 @@
 * [Start external scripts](#start-external-scripts)
 * [Filter window by class](#filter-window-by-class)
 * [Filter window by title](#filter-window-by-title)
-* [Add non-ASCII/international characters in Wayland](#add-non-ascii/international-characters-in-Wayland)
+* [Add non-ASCII/international characters in Wayland](#add-non-ascii-international-characters-in-wayland)
 
 
 
