@@ -14,6 +14,8 @@
 * [Start external scripts](#start-external-scripts)
 * [Filter window by class](#filter-window-by-class)
 * [Filter window by title](#filter-window-by-title)
+* [Add non-ASCII/international characters in Wayland](#add-non-ascii/international-characters-in-Wayland)
+
 
 
 ## Introduction 
@@ -262,4 +264,18 @@ if not "Firefox" in winTitle:
 else:
     # Display this dialog:
 	dialog.info_dialog(title="Example", message="Firefox.")
+```
+## Add non-ASCII/international characters in Wayland
+In case you would like to output characters (esp. in Wayland) wich are
+
+* either non-ASCII/international or are
+* on a different layout than at the US-Keyboard you have to make use of the clipboard.
+```python
+"""
+This script uses the clipboard to paste any special character into the text.
+"""
+# fill clipboard with text
+clipboard.fill_clipboard('äöüèéµ')
+# paste clipboard into text at cursor position
+keyboard.send_keys('<ctrl>+v')
 ```
