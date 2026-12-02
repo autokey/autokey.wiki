@@ -17,3 +17,17 @@ I've never quite figured out what `keyboard.fake_keypress()` is for, but it's wo
 For more information on creating special keypress sequences see this [article](https://github.com/autokey/autokey/wiki/Key-Combinations) as well as [this one](https://github.com/autokey/autokey/wiki/Adding-Unicode-Characters-or-Emojis-to-Your-Scripts-or-Phrases) for using Unicode characters.
 
 If none of the above work, try using the `xdo` module to send your text or call `xdotool` directly using one of the forms of `subprocess()`.
+
+In case you would like to output characters (esp. in Wayland) wich are 
+* either non-ASCII or are 
+* on a different layout other than at the US-Keyboard
+ 
+`keyboard.send_keys()` does not work well. 
+
+Instead you have to make use of the clipboard:
+
+> `clipboard.fill_clipboard('äöüèéµ')`<br>
+> `keyboard.send_keys('<ctrl>+v')`
+
+does the job.
+
