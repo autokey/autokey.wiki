@@ -1,87 +1,88 @@
-# Contents 
+> **This page is for AutoKey 0.97.0 and later.** Instructions for 0.96.0 and earlier are on [Installing (0.96 and earlier)](https://github.com/autokey/autokey/wiki/Previous-Installing-0.96). The full documentation is at [autokey.github.io](https://autokey.github.io/).
 
-* [Installation Options](#installation-options)
+# Contents
 
+* [Before you start](#before-you-start)
 * [Package Manager Installation](#package-manager-installation)
-
-  * [Debian and Derivatives](#debian-and-derivatives)
-  * [Arch](#arch-linux)
-  * [Gentoo](#gentoo-linux)
-  
+  * [Debian, Ubuntu and Linux Mint](#debian-ubuntu-and-linux-mint)
+  * [Arch Linux](#arch-linux)
+  * [Gentoo Linux](#gentoo-linux)
 * [`pip` Installation](#pip-installation)
-
 * [Zero Installation Method](#zero-installation-method)
-
-* [Dependencies](#Dependencies)
-
+* [Wayland setup](#wayland-setup)
+* [Clipboard tools](#clipboard-tools)
+* [Dependencies](#dependencies)
 * [Running AutoKey](#running-autokey)
+* [Checking that it works](#checking-that-it-works)
+* [Troubleshooting installation](#troubleshooting-installation)
+* [Upgrading and uninstalling](#upgrading-and-uninstalling)
 
-# Installation Options
+# Before you start
 
-There are two versions of the Python3-based AutoKey
+AutoKey runs on Linux, in an X11 session or in a Wayland session on GNOME or KDE Plasma.
 
-* `autokey-gtk` - for systems using a GTK-based desktop environment such as GNOME, MATE, Ubuntu Unity, etc.
-* `autokey-qt` - for systems using a Qt-based desktop environment such as KDE Plasma, Lumina, etc.
+**Which front end?** There are two graphical front ends that do the same job. You can install both.
 
-AutoKey can be most easily installed using one of these two methods:
+* `autokey-gtk` suits GTK desktops such as GNOME, MATE, Cinnamon and Unity.
+* `autokey-qt` suits Qt desktops such as KDE Plasma.
 
-* package manager
-* [`pip`][pip]
+**Which session?** Run `echo $XDG_SESSION_TYPE`. The answer is `x11` or `wayland`.
 
-**NOTE:** Remove existing AutoKey installation before attempting these steps.
+| Session | Support in 0.97.0 |
+|---|---|
+| X11 (any desktop) | Supported. No extra setup beyond installing the packages. |
+| Wayland on GNOME | Supported. Needs access to `/dev/uinput`, membership of the `input` group, and the AutoKey GNOME Shell extension. See [Wayland setup](#wayland-setup). |
+| Wayland on KDE Plasma | Supported. Needs access to `/dev/uinput` and membership of the `input` group. No extension is needed. See [Wayland setup](#wayland-setup). |
+| Wayland on any other desktop | Not supported. AutoKey shows an "Unsupported Desktop Environment" message and stops. Use an X11 session on that desktop instead. |
 
-## Removing Existing AutoKey
+**Requirements.** Python 3.10 or later. For clipboard features, `xclip` or `wl-clipboard` (see [Clipboard tools](#clipboard-tools)).
 
-1. Quit Autokey - verify the AutoKey icon is not present in your system tray
-1. Backup your `~/.config/autokey` directory if you wish to save existing scripts and phrases. These files are not touched normally, but upgrading AutoKey may alter the script or phrase configuration in non-backwards-compatible ways, thus may make reverting to the previous installation impossible.
-1. Uninstall the existing AutoKey
+**Back up first if you are upgrading.** AutoKey keeps your phrases, scripts and settings in `~/.config/autokey`. Copy it before installing a new version, and remove any old installation first (quit AutoKey and check that its tray icon is gone):
+
+    cp -a ~/.config/autokey ~/.config/autokey-backup
+
+| Method | Best for | Does the Wayland setup for you? |
+|---|---|---|
+| [`.deb` packages](#debian-ubuntu-and-linux-mint) | Debian, Ubuntu, Linux Mint and derivatives | Mostly (see below) |
+| [`pip`](#pip-installation) | Other distributions, or trying a newer version | No, follow [Wayland setup](#wayland-setup) |
+| [From source](#zero-installation-method) | Developers and testers | No, follow [Wayland setup](#wayland-setup) |
+
+Distribution packages, where your distribution ships AutoKey, are the easiest choice, but they can lag behind. The [Current Linux distributions shipping AutoKey](https://github.com/autokey/autokey/wiki/Current-Linux-distributions-shipping-AutoKey) page shows what each distribution has.
 
 # Package Manager Installation
 
-## Debian and Derivatives
+## Debian, Ubuntu and Linux Mint
 
-This section applies to Debian and derivatives such as Ubuntu and Mint. These steps assume that you have Python version 3.7 or higher.
+1. Download the packages from the [releases](https://github.com/autokey/autokey/releases/) page: `autokey-common` plus `autokey-gtk` and/or `autokey-qt`.
+2. Install them together, from the directory where you saved them, so that the package manager can pull in the dependencies:
 
-AutoKey releases can be downloaded from [releases](https://github.com/autokey/autokey/releases/) page.
+       sudo apt-get install ./autokey-common_*.deb ./autokey-gtk_*.deb
 
-Either use the supplied Debian packages attached to the GitHub release, or build your own Debian packages.
+   Use `./autokey-qt_*.deb` as well, or instead, for the Qt front end. The Qt front end also needs the `kdialog` program. KDE Plasma includes it; on any other desktop run `sudo apt-get install kdialog`, or AutoKey shows an error about the missing program when it starts.
 
-Using the pre-built packages:\
-Choose the GUI you want and then download the `autokey-common_${VERSION}_all.deb` package plus the chosen frontend package (`autokey-gtk_${VERSION}_all.deb` or `autokey-qt_${VERSION}_all.deb`) to a directory on your system.
+The project's continuous-integration tests build these packages and install them on Ubuntu 24.04 and 26.04 before each release, so those are the releases known to work. The packages install `xclip` and the other dependencies for you.
 
-Building your own packages is described on [this](https://github.com/autokey/autokey/wiki/Packaging) page.
+Building your own packages is described on the [Packaging](https://github.com/autokey/autokey/wiki/Packaging) page.
 
-After you obtained the Debian packages, open a terminal at the directory containing the packages and use the following commands to install the packages:
+**What the installer does for Wayland.** When you install with `sudo`, the `autokey-common` package:
 
-    VERSION="0.96.0"    # substitute with the version you downloaded
-    sudo dpkg --install autokey-common_${VERSION}_all.deb autokey-gtk_${VERSION}_all.deb
-    sudo apt --fix-broken install
+* copies a udev rule to `/etc/udev/rules.d/10-autokey.rules` so your session can use `/dev/uinput`;
+* adds the user who ran `sudo` to the `input` group;
+* installs the GNOME Shell extension if GNOME is present. The extension stays switched off until you log in again. AutoKey switches it on the first time it starts.
 
-In the case of `dpkg` complaining about missing dependencies, it is crucial to run `sudo apt --fix-broken install` afterwards. This will make sure that all dependencies are correctly installed. In case this does not fix the dependencies, please open an issue on the GitHub issue tracker.
-
-For reference, missing dependencies manifest in error messages similar to:
-
-    dpkg: dependency problems prevent configuration of autokey-common:
-      autokey-common depends on python3-pyinotify; however:
-      Package python3-pyinotify is not installed.
-
-Both the `-common` and GUI package need to be installed at the same time and `dpkg` will get it right while `apt` might not.
-If you prefer to use the QT front end, you can download and install that instead of (or in addition to) the GTK GUI.
-The second command will install all the dependencies from the official repositories.
-
-Since AutoKey is a Python3 application, it is largely independent of particular distribution releases and should work on most relatively fresh distributions. It is fine, as long as apt can resolve the dependencies.
+If you installed some other way (for example as root without `sudo`), the installer prints the two commands you need instead. In every case you must **reboot** before AutoKey can use the new group membership and the new `/dev/uinput` permissions. Logging out and back in is not enough on a fresh system.
 
 ## Arch Linux
 
 Up to date packages for both the [GTK](https://aur.archlinux.org/packages/autokey-gtk) and [Qt](https://aur.archlinux.org/packages/autokey-qt) versions are available in the Arch User Repository.
 
-If you wish to manually install AutoKey, use the dependencies specified in the AUR as a reference, for what has to be installed.
+If you wish to install manually, use the dependencies specified in the AUR as a reference for what has to be installed.
 
-Errors with QT plugins may be solved by updating the QT plugin path. `export QT_PLUGIN_PATH=/usr/lib/qt/plugins`
+Errors with Qt plugins may be solved by updating the Qt plugin path: `export QT_PLUGIN_PATH=/usr/lib/qt/plugins`
 
 ## Gentoo Linux
 
-2026-03-09: There's now an ebuild for Autokey in the [GURU community repository](https://wiki.gentoo.org/wiki/Project:GURU).
+There is an ebuild for AutoKey in the [GURU community repository](https://wiki.gentoo.org/wiki/Project:GURU) (as of 2026-03-09; it may not yet carry 0.97.0).
 
 First, add the GURU repository to your system:
 ```bash
@@ -95,12 +96,12 @@ eselect repository enable guru
 emaint sync --repo guru
 ```
 
-Packages in GURU are always `~arch`-ed. So next we need to add an accept keyword rule:
+Packages in GURU are always `~arch`-ed, so add an accept keyword rule:
 ```bash
 echo 'x11-apps/autokey ~amd64' > /etc/portage/package.accept_keywords/autokey
 ```
 
-Autokey is available with either a GTK or a qt5 UI. Chose your poison:
+AutoKey is available with either a GTK or a Qt5 UI. Choose one:
 ```bash
 echo 'x11-apps/autokey gtk' > /etc/portage/package.use/autokey
 
@@ -116,176 +117,172 @@ emerge --ask --verbose x11-apps/autokey
 
 # `pip` Installation
 
-If you are using a distribution other than those listed above or if you want to install AutoKey from GitHub you can use this [`pip`][pip] installation method.
+Use this method if your distribution does not ship a current AutoKey. You need Python 3.10 or later.
 
-`pip3 install autokey`
+Install the system libraries first. On Debian and Ubuntu:
 
-Or to install a beta release: `pip3 install --pre autokey`
+    sudo apt-get install python3-dbus python3-pydbus python3-gi python3-evdev \
+        python3-pyudev python3-xlib python3-pyinotify libmagic1 xclip wmctrl \
+        xautomation imagemagick
 
-Step-by-step instructions for installing the beta from pip in Ubuntu or Kubuntu can be found [here](https://github.com/autokey/autokey/wiki/AutoKey-beta-from-pip-in-Ubuntu-or-Kubuntu).
+For the GTK front end add `gir1.2-gtk-3.0 gir1.2-gtksource-3.0 gir1.2-notify-0.7 gir1.2-ayatanaappindicator3-0.1 zenity`. For the Qt front end add `python3-pyqt5 python3-pyqt5.qsci python3-pyqt5.qtsvg kdialog`. On other distributions install the packages that provide the same libraries; the full list is in `pip-requirements.txt` in the source tree.
 
-This assumes you have Python version 3.7 or higher installed.
+Prefer your distribution's packages for `dbus-python` and the GTK and Qt bindings. Installing `dbus-python` from PyPI needs a C compiler and the D-Bus headers, and it _shadows_ the system copy, including any plugins in it, which can break other software.
 
-If `git` is not already installed, optionally [install git][installgit] to directly install from GitHub. Alternatively, you can perform the install from a snapshot archive, generated by GitHub. You can download such a ZIP archive containing the source code from the [GitHub release page](https://github.com/autokey/autokey/releases). Click on a release, then download one of the `Source code` archives and unpack it.
+Modern distributions stop `pip` from installing into the system Python, and AutoKey needs the system's GTK, Qt and D-Bus bindings, so use a virtual environment that can see the system packages:
 
-If the Python3 version of `pip` is not already installed, install `pip` using these [instructions][installpip].
+    python3 -m venv --system-site-packages ~/autokey-venv
+    ~/autokey-venv/bin/pip install "autokey[GTK]"
 
-The following Python3 dependencies need to be installed. If the install fails, look at your error messages - you might need to manually install one or more of the dependencies. Many dependencies are not specified in `setup.py`, so are not installed automatically.
+Use `"autokey[QT]"` for the Qt front end, or `"autokey[GTK,QT]"` for both. To install a beta release, add `--pre`. Start it with `~/autokey-venv/bin/autokey-gtk` or `~/autokey-venv/bin/autokey-qt`.
 
-Installing the dependencies from PyPI may be tricky and break your system in unexpected ways, so prefer to install the dependencies from your Distribution’s package manager whenever possible. For example, installing `dbus-python` from PyPI will _shadow_ your local `dbus-python` installation (even if installed later by your package manager), _including any plugins present in the system installation_. This may break software relying on the presence of those plugins, for example the HPLIP software.
+`pip` does not do the Wayland setup, and it does not install the udev rule into `/etc/udev/rules.d/`. If you use Wayland, follow [Wayland setup](#wayland-setup) next.
 
 ## Zero-installation Method
 
-AutoKey can be used directly from a cloned repository as long as you have all of its dependencies already on your system. This can be useful for trying out a new version without removing a current installation.
+AutoKey can be run directly from a cloned repository as long as its dependencies are already on your system. This is useful for trying out a new version without removing the current installation, and for developers and testers.
 
-1. Open a terminal window.
-2. Pick one of these actions to install all or most of AutoKey's dependencies if AutoKey isn't already installed on your system:
-   * Install the [dependencies](#dependencies) for AutoKey manually.
-   * Install AutoKey [from your package manager](#package-manager-installation).
-3. Pick one of these commands to install the Python **packaging** module if it isn't already on your system:
-   * Install it with **apt**:
-     ```bash
-     sudo apt install python3-packaging
-     ```
-   * Install it with **pip**:
-     ```bash
-     pip3 install packaging
-     ```
-4. Pick one of these commands to clone AutoKey:
-   * Clone **a branch** (example: `develop`):
-     ```bash
-     git clone --branch develop --single-branch https://github.com/autokey/autokey.git
-     ```
-   * Clone **the repository**:
-     ```bash
-     git clone https://github.com/autokey/autokey.git
-     ```
-5. Open the `autokey` directory you just created:
+**Beta testers:** clone from the release tag, not from `develop`, so that everyone testing a beta runs the same code and bug reports can name the exact version. The tag for the first 0.97.0 beta is `v0.97.0-beta.0`; find newer tags on the [releases](https://github.com/autokey/autokey/releases/) page. **Developers:** use the `develop` branch for the newest code.
+
+1. Install the [dependencies](#dependencies) manually, or install AutoKey [from your package manager](#package-manager-installation) to get them.
+2. Clone AutoKey and check out the tag (or `develop`):
    ```bash
+   git clone https://github.com/autokey/autokey.git
    cd autokey
-	 ```
-6. Open the `lib` sub-directory:
+   git checkout v0.97.0-beta.0
+   ```
+3. Run it from the `lib` directory. The **GTK UI** is likely to work best on GNOME and the **Qt UI** on KDE:
    ```bash
    cd lib
+   python3 -m autokey.gtkui      # or: python3 -m autokey.qtui
+   python3 -m autokey.gtkui -c   # same, with the main window open
    ```
-7. The **GTK UI** is likely to work best with Gnome. The **Qt UI** is likely to work best with KDE, but also works when configuring AutoKey using the scripting API. Pick one of these commands to start the Autokey daemon:
-   * Run the **GTK UI** in the background:
-     ```bash
-     python3 -m autokey.gtkui
-     ```
-   * Run the **Qt UI** in the background:
-     ```bash
-     python3 -m autokey.qtui
-     ```
-    * Run the **GTK UI** with its main window open:
-      ```bash
-      python3 -m autokey.gtkui -c
-      ```
-    * Run the **Qt UI** with its main window open:
-      ```bash
-      python3 -m autokey.qtui -c
-      ```
-8. When you're finished, close AutoKey normally and close the terminal window.
-9. If you're just using this cloned version for testing, you can safely delete the cloned `autokey` directory when you're done.
+4. When you are finished, close AutoKey normally. If you were only testing, you can delete the cloned `autokey` directory.
 
-## Dependencies
+To install the clone with `pip` instead, use the virtual environment above and run `~/autokey-venv/bin/pip install ".[GTK]"` (or `".[QT]"`) from the clone. On GNOME this also builds the Shell extension's zip file if `make` and `zip` are available. The Debian packages can be built from a clone with `debian/build.sh`.
 
-AutoKey depends on (regardless of the used GUI):
+# Wayland setup
 
-Python 3.7
+Do this once, on GNOME or KDE Plasma, if you did not install the `.deb` packages with `sudo` or if the installer told you to. X11 users can skip this section. The same steps, with the explanation behind the "AutoKey System Configuration Needed" popup, are on [Wayland Setup and Permissions](https://github.com/autokey/autokey/wiki/Wayland-Setup-and-Permissions).
 
-  * [dbus-python](https://www.freedesktop.org/wiki/Software/DBusBindings/#python) \[[PyPI](https://pypi.org/project/dbus-python/)\] - Install from your distribution’s repository. because installing from PyPI may break your system. Additionally, installing from PyPi requires a C compiler and the dbus C header files, because it will compile the C libraries locally at installation time. Spare your time and install dbus-python from your distribution’s repository instead.
-  * [packaging](https://github.com/pypa/packaging) \[[PyPI](https://pypi.org/project/packaging/)\] - Install with pip or install the `python3-packaging` package from your distribution's repository instead. This package is needed when working with cloned copies of AutoKey.
-  * [pyinotify](https://github.com/seb-m/pyinotify) \[[PyPI](https://pypi.org/project/pyinotify/)\]
-  * [python-xlib](https://github.com/python-xlib/python-xlib) \[[PyPI](https://pypi.org/project/python-xlib/)\]
-  * [wmctrl](http://tripie.sweb.cz/utils/wmctrl/) (CLI tool) - used for window manipulation functions available in the Scripting API.
+AutoKey reads your keyboard and mouse directly and types through a virtual keyboard it creates with `uinput`. That needs three things.
 
-The GTK GUI additionally depends on these packages:
+1. **Permission to use `/dev/uinput`.** Create the udev rule that AutoKey ships:
 
-|Package | Homepage | [PyPI (Python Package Index)](https://pypi.org/project/PyGObject/) link | Extra notes |
-|---|---|---|---|
-| GObject Introspection | https://gi.readthedocs.io/en/latest/index.html | https://pypi.org/project/PyGObject/ |
-| GTK (≥ 3.0) |  | Not available | Loaded at runtime from system-provided C libraries by `GObjectIntrospection` |
-| GtkSourceView | https://wiki.gnome.org/Projects/GtkSourceView | Not available | Loaded at runtime from system-provided C libraries by `GObjectIntrospection` |
-| libappindicator |  | Not available | Loaded at runtime from system-provided C libraries by `GObjectIntrospection` |
-| libdbus-1-dev |  |  |  |
-| libdbus-glib-1-dev |  |  |  |
-| `zenity` CLI tool | https://wiki.gnome.org/Projects/Zenity | Not available | this is used for the dialogue windows available in the Scripting API |
+       echo 'KERNEL=="uinput", SUBSYSTEM=="misc", OPTIONS+="static_node=uinput", TAG+="uaccess", GROUP="input", MODE="0660"' \
+           | sudo tee /etc/udev/rules.d/10-autokey.rules
+       sudo udevadm control --reload
+       sudo udevadm trigger --sysname-match=uinput
 
-The Qt5-based GUI additionally depends on:
+2. **Membership of the `input` group.**
 
-|Package | Homepage | [PyPI (Python Package Index)](https://pypi.org/project/PyGObject/) link| Extra notes |
-|---|---|---|---|
-| PyQt5 | https://www.riverbankcomputing.com/software/pyqt/intro | https://pypi.org/project/PyQt5/ | Prefer installing from your distribution. Check, if your installation source provides the _full_ PyQt5 package. Some sources, notably the Ubuntu repository have split PyQt5 up into multiple modules. If so, you need the following additional modules.|
-| PyQt5 SVG module, if not bundled with the base installation |  | included in PyQt5 from PyPi | If you installed from the Ubuntu repositories, you additionally need `python3-pyqt5.qtsvg` |
-| PyQt5-QScintilla2 module, if not bundled with the base installation |  | included in PyQt5 from PyPi | If you installed from the Ubuntu repositories, you additionally need `python3-pyqt5.qsci`. Arch-based distros may need `qscintilla-qt5` and `python-qscintilla-qt5` instead. |
-| `kdialog` CLI tool | https://github.com/KDE/kdialog | Not available | this is used for the dialogue windows available in the Scripting API |
-| `pyrcc5` CLI tool | | not available | Installation-time/build-time only optional, but recommended dependency. |
+       sudo usermod -a -G input "$USER"
 
-### Installing Dependencies for Debian
+3. **On GNOME only, the AutoKey Shell extension.** AutoKey uses it to learn about windows. If you installed with `pip`, the extension's zip file is under `share/autokey/gnome-shell-extension/` inside the environment you installed into. From a source clone you can build it with `make -C autokey-gnome-extension`. Install and enable it:
 
-    # Needed for both GUIs:
-    sudo apt install python3-dbus python3-packaging python3-pyinotify python3-xlib wmctrl
-    # Needed for autokey-gtk:
-    sudo apt install python3-gi gir1.2-gtk-3.0 gir1.2-gtksource-3.0 gir1.2-appindicator3-0.1 gir1.2-glib-2.0 gir1.2-notify-0.7 zenity
-    # Needed for autokey-qt:
-    sudo apt install python3-pyqt5 python3-pyqt5.qsci python3-pyqt5.qtsvg kdialog
-    # Recommended installation-time/build-time dependency, if installing using pip3 or prior to self-building Debian packages
-    sudo apt install pyqt5-dev-tools
+       gnome-extensions install --force autokey-gnome-extension@autokey.shell-extension.zip
+       gnome-extensions enable autokey-gnome-extension@autokey
 
-### Installing Dependencies for Arch Linux
-The AUR package lists all packages needed with their respective Arch-specific names:
-https://aur.archlinux.org/packages/autokey-common/
+   The extension supports GNOME Shell 40 and later. KDE Plasma needs no extension: AutoKey talks to KWin directly.
 
-### Installing Dependencies from PyPI
-TODO.
+Then **reboot**. A logout alone can leave `/dev/uinput` unwritable on a system where the `uinput` module is not loaded yet. After logging in again, check that both of these succeed:
 
-(Check out the PyPI links from the tables above.)
+    id -nG | grep -w input
+    ls -l /dev/uinput
 
-### Installing AutoKey
-Install AutoKey from the [AutoKey GitHub repository][autorepo] for your user only:
+`ls` should show group `input` and mode `crw-rw----` (a trailing `+` is fine). Being in the `input` group does nothing by itself: if `/dev/uinput` still belongs to `root` with mode `crw-------`, the udev rule is missing or has not been applied yet.
 
-    # Install git master. Should be stable and include additional bug fixes. If in doubt, use a specific release instead
-    $ pip3 install --user git+https://github.com/autokey/autokey
-    # Install a specific release: Replace the version with the latest release.
-    $ pip3 install --user https://github.com/autokey/autokey/archive/v0.96.0.zip
-    # Or install from a local copy (git checkout or extracted release ZIP archive):
-    $ pip3 install --user /replace/with/path/to/extracted/autokey/release
-    
-AutoKey will be located in your user directory: `~/.local/bin/autokey`
+If the setup is incomplete when you start AutoKey, it shows a dialog titled "AutoKey System Configuration Needed" with the commands for your desktop. On an unsupported Wayland desktop it shows "Unsupported Desktop Environment" instead.
 
-If you run pip3 as root and omit the `--user` switch, AutoKey will be installed globally.
+# Clipboard tools
 
-For versions > 0.96, you can install the Pypi dependencies for either of the UIs by specifying `[UI]` after the install name or URL (where "`UI`" is "`GTK`" or "`QT`". For example: `$ pip3 install --user ./autokey'[QT]'`
-  
-## Running AutoKey
+AutoKey pastes phrases through the clipboard by default, and the scripting clipboard API uses the same machinery. It needs one of these programs:
 
-In order to run AutoKey, the installation directory must be added to your PATH shell environment variable. If you installed AutoKey with a package manager or via pip3 as root, the launcher is placed in your PATH automatically. Note: the installation directory will vary based on which distribution you are using. For example, on Ubuntu 16.04 it is `/usr/bin/autokey`.
+* `xclip`, which works on X11 and also on GNOME and KDE Wayland (through XWayland); or
+* `wl-clipboard` (`wl-copy` and `wl-paste`), on Wayland.
 
-You can run AutoKey by using your distribution's application launcher. For example, on Ubuntu, just click on the super-key and type `autokey`. You should see the AutoKey _`A`_ icon in your taskbar. You can right-click on the "A" icon to see some menu choices and to quit AutoKey.
+You need only one. The `.deb` packages install `xclip`. If AutoKey finds neither on Wayland it logs a warning at startup, and clipboard actions fail until you install one: a script's call to `clipboard.get_clipboard()`, `clipboard.fill_clipboard()` or the matching selection functions raises a `PyperclipException` naming the missing programs, and a phrase that pastes through the clipboard does not get pasted. Look for the error in the log view or `autokey.log`.
 
-If you installed AutoKey using `pip` with the `--user` flag or if the installation directory was not added to your `PATH`, you can set this temporarily (will revert at next login):
+# Dependencies
 
-    $ PATH="$HOME/.local/bin:$PATH"
+AutoKey 0.97.0 needs **Python 3.10 or later** and, regardless of the front end:
 
-Or you can add it permanently by following these [directions][path].
+* [dbus-python](https://www.freedesktop.org/wiki/Software/DBusBindings/#python) \[[PyPI](https://pypi.org/project/dbus-python/)\] and [pydbus](https://pypi.org/project/pydbus/): install from your distribution.
+* [pyinotify](https://github.com/seb-m/pyinotify) \[[PyPI](https://pypi.org/project/pyinotify/)\]
+* [python-xlib](https://github.com/python-xlib/python-xlib) \[[PyPI](https://pypi.org/project/python-xlib/)\]
+* [python-magic](https://pypi.org/project/python-magic/) (needs the `libmagic1` system library)
+* [pyperclip](https://pypi.org/project/pyperclip/) (the clipboard layer; needs `xclip` or `wl-clipboard`, see above)
+* [evdev](https://pypi.org/project/evdev/) and [pyudev](https://pypi.org/project/pyudev/): used for the Wayland input interface
+* [packaging](https://github.com/pypa/packaging) \[[PyPI](https://pypi.org/project/packaging/)\] (needed when working from a clone)
+* `pyasyncore`, only on Python 3.12 and later (the standard library module was removed)
+* `wmctrl`, `xautomation` and `imagemagick` command-line tools, used by the scripting API's window and screen functions on X11
 
-Either way, once `$HOME/.local/bin` as used by the pip3 installation method (or whichever installation directory was used) is in your `PATH` you can run AutoKey by executing the applicable command for the version you wish to run:
+The GTK front end additionally needs:
 
-    $ autokey-gtk
-    $ autokey-qt
+| Package | Notes |
+|---|---|
+| PyGObject (GObject Introspection) | Install from your distribution |
+| GTK 3 | Loaded at runtime through GObject Introspection |
+| GtkSourceView 3 | Loaded at runtime through GObject Introspection |
+| libayatana-appindicator (or libappindicator) | Tray icon; loaded at runtime through GObject Introspection |
+| libnotify | Loaded at runtime through GObject Introspection |
+| `zenity` | Used for the dialog windows in the scripting API |
 
+The Qt front end additionally needs:
 
+| Package | Notes |
+|---|---|
+| PyQt5 | Prefer your distribution's package. Some distributions split PyQt5 into modules; if so you also need the SVG module (`python3-pyqt5.qtsvg` on Debian and Ubuntu) |
+| PyQt5-QScintilla2 | `python3-pyqt5.qsci` on Debian and Ubuntu. Arch-based distributions may need `qscintilla-qt5` and `python-qscintilla-qt5` |
+| `kdialog` | Used for the dialog windows in the scripting API |
+| `pyrcc5` | Optional, install-time only (`pyqt5-dev-tools` on Debian and Ubuntu) |
 
-November 2011
-Original author, Keith W. Daniels
-Edited by Joseph Pollock, troxor, ersanchez and Thomas Hess
+For Arch Linux, the [AUR package](https://aur.archlinux.org/packages/autokey-gtk) lists all dependencies with their Arch names.
 
-[aur-gtk]: https://aur.archlinux.org/packages/autokey-gtk/
-[aur-qt]: https://aur.archlinux.org/packages/autokey-qt/
-[autorepo]: https://github.com/autokey/autokey
-[installgit]: https://git-scm.com/download/linux
-[installpip]: https://packaging.python.org/install_requirements_linux/#installing-pip-setuptools-wheel-with-linux-package-managers
-[path]: http://stackoverflow.com/questions/14637979/how-to-permanently-set-path-on-linux
-[pip]: https://en.wikipedia.org/wiki/Pip_(package_manager)
-[ppa]: https://askubuntu.com/a/4990
+# Running AutoKey
+
+If you installed with a package manager, the launcher is already in your `PATH`. Start AutoKey from your application launcher (on Ubuntu, press the Super key and type `autokey`), or from a terminal:
+
+    autokey-gtk
+    autokey-qt
+
+If you installed with `pip` into a virtual environment, run it by its full path, for example `~/autokey-venv/bin/autokey-gtk`, or add `~/autokey-venv/bin` to your `PATH`. If you used `pip install --user`, the launcher is in `~/.local/bin`, which you can add to your `PATH` temporarily with `PATH="$HOME/.local/bin:$PATH"`.
+
+# Checking that it works
+
+1. Start AutoKey. On Wayland, check that the "System Configuration Needed" dialog did not appear.
+2. A tray icon appears. In the Qt front end, click it to open the main window. In the GTK front end, click the icon and choose **Show Main Window**. If you turned the icon off, the default shortcut `<super>+k` opens the window.
+3. Create a test phrase: choose **My Phrases**, add a phrase with the text `it works` and the abbreviation `tst`, then save it with `<ctrl>+s`.
+4. Open a text editor, type `tst` followed by a space, and the text expands.
+
+If nothing happens, run AutoKey from a terminal with verbose logging and read the log:
+
+    autokey-gtk --verbose
+    less ~/.local/share/autokey/autokey.log
+
+On Wayland, the first lines of the log say what the setup check found, for example whether you are in the `input` group and whether `/dev/uinput` is writable.
+
+# Troubleshooting installation
+
+| What you see | What to do |
+|---|---|
+| "AutoKey System Configuration Needed" dialog | Follow [Wayland setup](#wayland-setup), then reboot. Check that `id -nG` lists `input`, `ls -l /dev/uinput` shows group `input`, and `test -w /dev/uinput && echo ok` prints `ok`. |
+| "Unsupported Desktop Environment" dialog | Your Wayland desktop is not GNOME or KDE Plasma. Log in to an X11 session instead. |
+| Clipboard phrases do nothing, and the log warns about `xclip` | Install `xclip` or `wl-clipboard`. |
+| On GNOME, window features fail | Run `gnome-extensions info autokey-gnome-extension@autokey` and check that it says `Enabled: Yes`. Log out and in after installing it. |
+| `pip` refuses with "externally-managed-environment" | Use the virtual environment shown in [`pip` Installation](#pip-installation). |
+| `apt` or `dpkg` reports missing dependencies | Install with `sudo apt-get install ./file.deb` as shown above, or run `sudo apt install -f` after `dpkg -i`. |
+
+For other problems see [Troubleshooting](https://github.com/autokey/autokey/wiki/Troubleshooting), and report bugs on the [issue tracker](https://github.com/autokey/autokey/issues) with the verbose log attached.
+
+# Upgrading and uninstalling
+
+AutoKey upgrades your configuration automatically the first time a newer version starts, which is one reason the backup above is worth making. To uninstall a `.deb` installation:
+
+    sudo apt-get remove autokey-common autokey-gtk autokey-qt
+
+Removing the packages also removes the udev rule. Your configuration in `~/.config/autokey` is left in place.
+
+---
+
+November 2011. Original author, Keith W. Daniels. Edited by Joseph Pollock, troxor, ersanchez and Thomas Hess.
