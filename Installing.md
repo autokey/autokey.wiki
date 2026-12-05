@@ -9,6 +9,7 @@
   * [Gentoo Linux](#gentoo-linux)
 * [`pip` Installation](#pip-installation)
 * [Zero Installation Method](#zero-installation-method)
+* [Adding the menu entry and icons yourself](#adding-the-menu-entry-and-icons-yourself)
 * [Wayland setup](#wayland-setup)
 * [Clipboard tools](#clipboard-tools)
 * [Dependencies](#dependencies)
@@ -160,6 +161,53 @@ AutoKey can be run directly from a cloned repository as long as its dependencies
 4. When you are finished, close AutoKey normally. If you were only testing, you can delete the cloned `autokey` directory.
 
 To install the clone with `pip` instead, use the virtual environment above and run `~/autokey-venv/bin/pip install ".[GTK]"` (or `".[QT]"`) from the clone. On GNOME this also builds the Shell extension's zip file if `make` and `zip` are available. The Debian packages can be built from a clone with `debian/build.sh`.
+
+## Adding the menu entry and icons yourself
+
+The `.deb` packages put AutoKey's menu entry and icons in place for you. A `pip` install into a virtual environment, a run from a clone, or `setup.py install` (not recommended) may leave them where your desktop does not look. Copy them into your own `~/.local/share` folder. No `sudo` is needed.
+
+**If you installed with `pip` or `setup.py install`**, set `SHARE` to the installed `share` folder, using **one** of these:
+
+```bash
+SHARE=~/autokey-venv/share                                                # pip, virtual environment
+SHARE=$(echo /usr/local/lib/python3*/dist-packages/autokey-*.egg/share)   # setup.py install
+```
+
+Then copy the files:
+
+```bash
+mkdir -p ~/.local/share
+cp -r "$SHARE/icons" "$SHARE/applications" ~/.local/share/
+```
+
+For a virtual environment, also point the menu entries at it:
+
+```bash
+sed -i "s|^Exec=autokey|Exec=$HOME/autokey-venv/bin/autokey|" ~/.local/share/applications/autokey-*.desktop
+```
+
+**If you run from a clone**, run these from the top of the clone. For the Qt front end, replace `gtk` with `qt` in the last two commands.
+
+```bash
+D=~/.local/share
+I=$D/icons
+mkdir -p $D/applications $I/hicolor/scalable/apps $I/hicolor/96x96/apps $I/Humanity/scalable/apps $I/ubuntu-mono-dark/apps/48 $I/ubuntu-mono-light/apps/48
+cp config/*.svg $I/hicolor/scalable/apps/
+cp config/autokey.png $I/hicolor/96x96/apps/
+cp config/Humanity/*.svg $I/Humanity/scalable/apps/
+cp config/ubuntu-mono-dark/*.svg $I/ubuntu-mono-dark/apps/48/
+cp config/ubuntu-mono-light/*.svg $I/ubuntu-mono-light/apps/48/
+cp config/autokey-gtk.desktop $D/applications/
+sed -i "s|^Exec=.*|Exec=python3 -m autokey.gtkui -c\nPath=$PWD/lib|" $D/applications/autokey-gtk.desktop
+```
+
+If AutoKey does not appear in the menu, or the icons are missing, log out and back in.
+
+**Before you switch to a package install**, remove these copies, because files in your home folder take priority over the packaged ones:
+
+```bash
+find ~/.local/share/applications ~/.local/share/icons -name 'autokey*' -delete
+```
 
 # Wayland setup
 
