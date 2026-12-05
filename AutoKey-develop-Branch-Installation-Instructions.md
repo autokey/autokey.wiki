@@ -1,152 +1,121 @@
-**WARNING: This is a draft document.  These instructions do not work at present.**
+These instructions run the code in the `develop` branch from a clone, in a Python virtual environment. They are for developers and testers. For a normal install, or to test a tagged beta, see [Installing](https://github.com/autokey/autokey/wiki/Installing).
 
-Development of a new version of AutoKey that supports both the X11 and Wayland desktop protocols is underway in the "develop" branch of this repository.  These are the instructions for the manual installation of that branch's code for testing purposes.  
+`develop` works in X11 sessions, and in Wayland sessions on GNOME and KDE Plasma. Other Wayland desktops are not supported. Run `echo $XDG_SESSION_TYPE` to see which kind of session you are in. You need Python 3.10 or later.
 
-This version of AutoKey can be used on any desktop that uses the X11 protocol.  On Wayland systems, however, the current development code only works with the GNOME desktop.  AutoKey relies on a custom GNOME Shell extension to interact with desktop windows.  There is no similar support (yet) for KDE or other desktop environments.
-
-AutoKey examines the XDG_SESSION_TYPE environment variable to determine the environment it's running in and will alert you if it is run in an unsupported environment.
+If these steps fail on your distribution, open an [issue](https://github.com/autokey/autokey/issues).
 
 ## Installing manually from GitHub
 
-These instructions guide you through the process of installing the "develop" branch of AutoKey locally and running that code in a Python virtual environment.  This is useful if you want to test the code, or if you are a developer who wants to work with the code.
+You can keep a packaged AutoKey installed, but do not run both at the same time. Both use `~/.config/autokey`, so back it up first:
 
-Some attempts to install AutoKey for Wayland using this procedure have revealed that software dependencies across different Linux distributions vary to the extent that they can break the procedure.  If this happens to you, open an [issue](https://github.com/autokey/autokey/issues) here to request support.
+    cp -a ~/.config/autokey ~/.config/autokey-backup
 
-If you already have a "production" instance of AutoKey installed on your system using a distribution package, you do not need to remove it.  The instance you are about to install manually will not interfere with your "production" installation, as long as you don't try to run them both at the same time.  To be safe, you should back up the contents of your current AutoKey configuration directory before you start.  A command like this would do the trick:
-```
-    cp -r ~/.config/autokey ~/.config/autokey-backup
-```
-If things go horribly wrong, you can always move the backup back into place and return to using your "production" instance.
-### 1) Clone the AutoKey for Wayland repository locally
-The following commands will download the AutoKey for Wayland code into the <code>${HOME}/src/autokey-wayland</code> directory on your system:
-```
+### 1) Clone the repository
+
     mkdir -p ~/src
     cd ~/src
     git clone -b develop https://github.com/autokey/autokey
-```
-If your system says that it does not have the <code>git</code> command, then do:
 
-* On Ubuntu:
-```
-        sudo apt install git
-```
-* On Fedora:
-```
-        sudo dnf install git
-```
+If you do not have `git`, install it with `sudo apt install git` or `sudo dnf install git`.
+
 ### 2) Install system prerequisites
-#### 2a) Installing Ubuntu system prereqs:
-```
+
+**Ubuntu** (24.04 or later), Linux Mint and other Debian-based systems:
+
     sudo apt update
-    sudo apt install make build-essential libcairo2-dev python3-venv gnome-shell-extension-manager -y
+    sudo apt install make zip build-essential python3-venv
     cd ~/src/autokey
     xargs -a apt-requirements.txt sudo apt install -y
-```
-#### 2b) Installing Fedora system prereqs:
-```
+
+On older releases `apt` may stop because a package in the list does not exist there.
+
+**Fedora:**
+
     sudo dnf -y group install c-development
-    sudo dnf -y install make cmake dbus-glib-devel python3-devel cairo-devel gobject-introspection-devel cairo-gobject-devel
+    sudo dnf -y install make zip cmake dbus-glib-devel python3-devel cairo-devel gobject-introspection-devel cairo-gobject-devel xclip
     cd ~/src/autokey
     xargs -a rpm-requirements.txt sudo dnf -y install
-```
-### 3) Configure your system to run AutoKey
-**NOTE** If you are installing AutoKey just for X11 and you don't need Wayland support, you can skip all of step 3 and jump down to step 4, "Installing the AutoKey icons".
-#### 3.1) Install the autokey-gnome-extension@autokey Gnome Shell extension
-Enter these three commands to build and install AutoKey's Gnome Shell extension:
-```
-    cd ~/src/autokey-wayland/autokey-gnome-extension
-    make
-    gnome-extensions install autokey-gnome-extension@autokey.shell-extension.zip
-```
-#### 3.2) Make system configuration changes to enable the use of the uinput interface
-Copy in a new udev rules file that gives members of the "input" user group write access to the /dev/uinput kernel device:
-```
+
+### 3) Set up Wayland
+
+X11 users can skip this step.
+
+On **GNOME and KDE Plasma**, give your user access to `/dev/uinput`:
+
     sudo cp ~/src/autokey/config/10-autokey.rules /etc/udev/rules.d/
-```
-#### 3.3) Add your userid to the "input" user group
-Enter this command:
-```
-    sudo usermod -a -G input $(id -un)
-```
-#### 3.4) Reboot
-In order for the previous three changes to come into effect you must reboot:
-```
-    sudo shutdown -r now
-```
-#### 3.5) Enable the Gnome Shell extension for your userid
-After you've logged back in, enter this command:
-```
-    gnome-extensions enable autokey-gnome-extension@autokey 
-```
-### 4) Install the AutoKey icons
-If you have a "production" instance of AutoKey, these icons may already be installed.  If you don't already have them, these commands will put them in place:
-```
-    mkdir ~/.local/share/icons   #  You may already have this directory
-    cd ~/src/autokey/config
-    cp -vr *.png *.svg Humanity ubuntu-mono-* ~/.local/share/icons/
-```
-### 5) Install AutoKey in a Python virtual environment
-Using a virtual environment is highly recommended as doing so ensures that the modules installed to support AutoKey do not interfere with your system's regular Python environment.
-#### 5.1) Create the virtual environment
-```
+    sudo usermod -a -G input "$USER"
+
+On **GNOME only**, also build and install the AutoKey Shell extension:
+
+    cd ~/src/autokey/autokey-gnome-extension
+    make
+    gnome-extensions install --force autokey-gnome-extension@autokey.shell-extension.zip
+
+Then reboot. On GNOME, after logging back in, enable the extension:
+
+    gnome-extensions enable autokey-gnome-extension@autokey
+
+[Wayland setup](https://github.com/autokey/autokey/wiki/Installing#wayland-setup) explains these steps and how to check them.
+
+### 4) Add the menu entry and icons (optional)
+
+Follow [Adding the menu entry and icons yourself](https://github.com/autokey/autokey/wiki/Installing#adding-the-menu-entry-and-icons-yourself), using the commands for running from a clone. The launcher it creates uses the system `python3`, not the virtual environment below.
+
+### 5) Create the virtual environment
+
     cd ~/src/autokey
     python3 -m venv --system-site-packages .venv
     source .venv/bin/activate
-```
-The virtual environment has been created in the ~/src/autokey/.venv directory and it has been activated.  Notice that your command prompt has been changed to indicate that you are now in the virtual environment.
-#### 5.2) Install prerequisite Python modules for AutoKey into the virtual environment
-```
-    pip install packaging pyasyncore evdev
     pip install -r pip-requirements.txt
-```
-### 6) Run AutoKey from the virtual environment
-```
-    cd ~/src/autokey/lib
-    python3 -m autokey.gtkui -v
-```
-### 7) Exiting the virtual environment when you are finished with AutoKey
 
-After you terminate AutoKey, the virtual environment can be deactivated by entering:
-```
-    deactivate
-```
-Your command prompt will return to normal to signal that you've left the virtual environment.
-### 8) Running AutoKey again
-Run AutoKey with these commands:
-```
+Your prompt changes to show that the virtual environment is active.
+
+### 6) Run AutoKey
+
+    cd ~/src/autokey/lib
+    python3 -m autokey.gtkui -v      # or: python3 -m autokey.qtui -v
+
+When you have finished, quit AutoKey and run `deactivate`.
+
+### 7) Running AutoKey again
+
     source ~/src/autokey/.venv/bin/activate
     cd ~/src/autokey/lib
     python3 -m autokey.gtkui -v
-    deactivate
-```
-You could put these commands into a startup script if you wanted to.  Here's mine:
-```
-    #  Run AutoKey from source
 
-    #  Check to see if AutoKey is already running
-    if ps -ef | grep -iq "[p]ython.*autokey"; then
-      echo "AutoKey is already running"
-      exit 1
-    fi
+You can put this in a script:
 
-    source ~/src/autokey/.venv/bin/activate
-    cd ~/src/autokey-wayland/lib
-    python -m autokey.gtkui $@
-    deactivate
+```bash
+#!/bin/bash
+if pgrep -f "[p]ython.*autokey" > /dev/null; then
+    echo "AutoKey is already running"
+    exit 1
+fi
+cd ~/src/autokey/lib && exec ~/src/autokey/.venv/bin/python3 -m autokey.gtkui "$@"
 ```
-### Cleaning up after ourselves
-To completely remove a manual installation of Autokey for Wayland:
-```
-    #  If you installed the AutoKey icon files in ~/.local/share/icons, then:
-    find ~/.local/share/icons -iwholename \*/autokey\* -delete
 
-    rm -fr ~/src/autokey
-    gnome-extensions uninstall autokey-gnome-extension-autokey@autokey
+To update to the newest code, run `git pull` in `~/src/autokey`.
+
+### Removing this installation
+
+Quit AutoKey, then delete the clone:
+
+    rm -rf ~/src/autokey
+
+If you added the menu entry and icons:
+
+    find ~/.local/share/applications ~/.local/share/icons -name 'autokey*' -delete
+
+If you set up Wayland **and no other AutoKey installation needs it**:
+
+    gnome-extensions uninstall autokey-gnome-extension@autokey    # GNOME only
     sudo rm /etc/udev/rules.d/10-autokey.rules
-    sudo usermod -r -G input $(id -un)
+    sudo gpasswd -d "$USER" input     # skip if you were in this group before
+
+To go back to your old configuration:
+
+    mv ~/.config/autokey ~/.config/autokey-develop
     mv ~/.config/autokey-backup ~/.config/autokey
-    sudo shutdown -r now
-```
 
 ## Troubleshooting AutoKey startup problems
 
